@@ -1,0 +1,13 @@
+[gd_scene format=4 uid="uid://dpx12qi81kx6s"]
+
+[ext_resource type="TileSet" uid="uid://dlfkc35p2m207" path="res://Tilemaps/sewage_tile_set.tres" id="1_36s5y"]
+[ext_resource type="PackedScene" uid="uid://crhnrgwkssxrn" path="res://Scenes/player.tscn" id="2_eyvvo"]
+
+[node name="Sewage" type="Node2D" unique_id=1002762800]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=138492702]
+scale = Vector2(6, 6)
+tile_map_data = PackedByteArray("AAD7/wQAAAAKAA4AAAD8/wQAAAAKAA4AAAD9/wQAAAAKAA4AAAD+/wQAAAAKAA4AAAD//wQAAAAKAA4AAAAAAAQAAAAKAA4AAAABAAQAAAAKAA4AAAACAAQAAAAKAA4AAAADAAQAAAAKAA4AAAAEAAQAAAAKAA4AAAAFAAQAAAAKAA4AAAAGAAQAAAAKAA4AAAAHAAQAAAAKAA4AAAAIAAQAAAAKAA4AAAAJAAQAAAAKAA4AAAAKAAQAAAAKAA4AAAALAAQAAAAKAA4AAAAMAAQAAAAKAA4AAAANAAQAAAAKAA4AAAAOAAQAAAAKAA4AAAAPAAQAAAAKAA4AAAAQAAQAAAAKAA4AAAARAAQAAAAKAA4AAAASAAQAAAAKAA4AAAA=")
+tile_set = ExtResource("1_36s5y")
+
+[node name="player" parent="." unique_id=1111961102 instance=ExtResource("2_eyvvo")]
