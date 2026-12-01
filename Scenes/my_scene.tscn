@@ -62,7 +62,7 @@ script = ExtResource("1_80p2j")
 
 [node name="Background" type="Parallax2D" parent="." unique_id=1447470874]
 scroll_scale = Vector2(0.1, 0)
-repeat_size = Vector2(1920, 0)
+repeat_size = Vector2(1920, 1080)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=105386792]
@@ -73,7 +73,7 @@ centered = false
 
 [node name="Purple_Pillars" type="Parallax2D" parent="." unique_id=70403094]
 scroll_scale = Vector2(0.25, 0)
-repeat_size = Vector2(1920, 0)
+repeat_size = Vector2(1920, 1080)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Purple_Pillars" unique_id=945956022]
@@ -84,7 +84,7 @@ centered = false
 
 [node name="Silver_Pillars" type="Parallax2D" parent="." unique_id=140695691]
 scroll_scale = Vector2(0.5, 0)
-repeat_size = Vector2(1920, 0)
+repeat_size = Vector2(1920, 1080)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Silver_Pillars" unique_id=1622360202]
