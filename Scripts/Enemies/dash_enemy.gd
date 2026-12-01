@@ -9,18 +9,30 @@ var dash_direction: float = 1.0
 
 @onready var dash_area: Area2D = $AreaDash
 
+func checking() -> Node2D:
+	for body in dash_area.get_overlapping_bodies():
+		if body.is_in_group("Player") or body.is_in_group("Ball"):
+			return body
+	return null	
+
 func aplicar_movimento(delta: float) -> void:
 	match current_dash_state:
 		DashState.NORMAL:
 			# Usa a movimentação normal herdada do BaseEnemy
 			super(delta)
 			
-		DashState.ANTICIPATION:
+		DashState.ANTICIPATION:# Aqui ele fica parado preparando o dash
+			
 			velocity.x = move_toward(velocity.x, 0, ACCELERATION * delta)
 			if not is_on_floor():
 				velocity += get_gravity() * delta
 			move_and_slide()
-			# Aqui ele fica parado preparando o dash
+			
+			var target_inside = checking() #variável para checar se há alguém dentro
+			if target_inside != null:
+				dash_direction = sign(target_inside.global_position.x - global_position.x)
+				if dash_direction != 0:
+					animated_sprite.flip_h = dash_direction < 0
 			
 		DashState.DASHING:
 			# Move em alta velocidade na direção travada, ignorando novos inputs ou flips
@@ -83,12 +95,7 @@ func dash_recover():
 	if current_dash_state == DashState.RECOVERY:
 		
 		# --- NOVO: Checagem se ainda há player ou bola na área de dash ---
-		var target_inside: Node2D = null
-		
-		for body in dash_area.get_overlapping_bodies():
-			if body.is_in_group("Player") or body.is_in_group("Ball"):
-				target_inside = body
-				break # Encontrou um alvo válido, para a busca
+		var target_inside: Node2D = checking()
 		
 		if target_inside != null:
 			# Se ainda tem alguém na área, engata direto em um novo dash!
