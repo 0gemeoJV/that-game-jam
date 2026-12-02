@@ -265,6 +265,8 @@ radius = 49.0408
 [node name="bullets" type="RigidBody2D" unique_id=758352721 groups=["Ball"]]
 collision_layer = 16
 collision_mask = 267
+contact_monitor = true
+max_contacts_reported = 1
 script = ExtResource("1_uo5t8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1321515753]

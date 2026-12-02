@@ -25,6 +25,24 @@ func _ready() -> void:
 	state_machine.travel(&"ball_rolling")
 	apply_central_impulse(Vector2(bullet_speed * direction, 0))
 	
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	# Se a bala estiver na água, podemos deixar a lógica da água lidar com o movimento
+	if in_water:
+		return
+
+	# Verifica se houve alguma colisão neste frame
+	if state.get_contact_count() > 0:
+		for i in range(state.get_contact_count()):
+			var normal = state.get_contact_local_normal(i)
+			
+			# Se a colisão for contra uma parede vertical (a normal aponta majoritariamente no eixo X)
+			if abs(normal.x) > abs(normal.y):
+				# Faz a bala quicar para trás na velocidade de 300 na direção contrária ao impacto
+				state.linear_velocity = normal * 150.0
+				
+				# Atualiza a direção interna com base no novo sentido do movimento
+				direction = int(sign(normal.x))
+				break
 
 func _on_timer_timeout() -> void:
 	queue_free()
