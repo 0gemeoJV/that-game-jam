@@ -2,6 +2,7 @@
 
 [ext_resource type="TileSet" uid="uid://dlfkc35p2m207" path="res://Tilemaps/sewage_tile_set.tres" id="1_36s5y"]
 [ext_resource type="PackedScene" uid="uid://crhnrgwkssxrn" path="res://Scenes/player.tscn" id="2_eyvvo"]
+[ext_resource type="PackedScene" uid="uid://u588sn6mos0" path="res://Scenes/Cameras/camera_2d.tscn" id="3_eyvvo"]
 
 [node name="Sewage" type="Node2D" unique_id=1002762800]
 
@@ -11,3 +12,5 @@ tile_map_data = PackedByteArray("AAD7/wQAAAAKAA4AAAD8/wQAAAAKAA4AAAD9/wQAAAAKAA4
 tile_set = ExtResource("1_36s5y")
 
 [node name="player" parent="." unique_id=1111961102 instance=ExtResource("2_eyvvo")]
+
+[node name="Camera2D" parent="." unique_id=174017654 instance=ExtResource("3_eyvvo")]

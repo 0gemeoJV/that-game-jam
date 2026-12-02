@@ -17,7 +17,7 @@ var _warming_explosions: Array[GPUParticles2D] = []
 #var count_damage = 3
 
 func _ready() -> void:
-	player.follow_camera(camera)
+	#player.follow_camera(camera)
 	_create_explosion_pool()
 
 

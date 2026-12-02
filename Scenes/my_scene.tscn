@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://ithgnakcjak7" path="res://Scenes/Items/life_item.tscn" id="7_ipahi"]
 [ext_resource type="PackedScene" uid="uid://cp8jr1pfygg8p" path="res://Scenes/Objects/door.tscn" id="8_r75xb"]
 [ext_resource type="PackedScene" uid="uid://piqglv83hmq8" path="res://Scenes/Objects/target_plataform.tscn" id="9_x5sfu"]
+[ext_resource type="PackedScene" uid="uid://u588sn6mos0" path="res://Scenes/Cameras/camera_2d.tscn" id="10_j3ci4"]
 [ext_resource type="TileSet" uid="uid://ebfwp5qhy85a" path="res://Tilemaps/tile_set.tres" id="12_tv4bj"]
 [ext_resource type="Texture2D" uid="uid://dbtk231sj5u3p" path="res://Tilemaps/ground_ruins.png" id="16_rc3n5"]
 [ext_resource type="PackedScene" uid="uid://dhjw5gygdb06e" path="res://Scenes/Enemies/watcher.tscn" id="17_25ers"]
@@ -206,9 +207,7 @@ position = Vector2(-4777, -3706)
 scale = Vector2(-1, 1)
 metadata/_edit_group_ = true
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=413919831]
-zoom = Vector2(0.6, 0.6)
-position_smoothing_enabled = true
+[node name="Camera2D" parent="." unique_id=174017654 instance=ExtResource("10_j3ci4")]
 
 [node name="water" parent="." unique_id=90170645 instance=ExtResource("4_wnxh6")]
 position = Vector2(-195.00003, -3200)
