@@ -174,7 +174,7 @@ func _update_jump(delta: float) -> void:
 		else:
 			velocity.y += _calculate_jump_gravity(JUMP_HEIGHT, JUMP_PEAK_TIME, JUMP_FALL_TIME) * delta
 	elif not on_floor:
-		velocity += get_gravity() * delta
+		velocity.y += _calculate_jump_gravity(BOUNCE_HEIGHT, BOUNCE_PEAK_TIME, BOUNCE_FALL_TIME) * delta
 
 	if Input.is_action_just_pressed("ui_accept") and on_floor:
 		bounce_profile_active = false
