@@ -267,6 +267,7 @@ func _physics_process(delta: float) -> void:
 	if knockback_vector != Vector2.ZERO:
 		velocity = knockback_vector
 	move_and_slide()
+	push_box()
 	_update_marker_for_wall()
 
  # Replace with function body.
@@ -405,6 +406,18 @@ func _on_life_item_life_charge() -> void:
 		
 	pass # Replace with function body.
 
+#função para aplicar o empurrão 
+func push_box():
+
+	var input_axis := Input.get_axis("ui_left", "ui_right")
+	# Se o player não estiver pressionando para andar, ele não empurra a caixa
+	if input_axis == 0:
+		return
+
+	for objects in get_slide_collision_count():
+		var collision = get_slide_collision(objects)
+		if collision.get_collider() is Boxes:
+			collision.get_collider().handle_push(-collision.get_normal())
 
 func prepare_for_ending() -> bool:
 	if is_dead or is_completing:

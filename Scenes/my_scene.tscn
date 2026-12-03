@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://coeqhx5qp5kmf" path="res://Scenes/Objects/electric_conductor.tscn" id="19_8bjac"]
 [ext_resource type="PackedScene" uid="uid://cyxucryrvm4s6" path="res://Scenes/Objects/door_coins.tscn" id="20_2tju7"]
 [ext_resource type="PackedScene" uid="uid://cwm15lfp5o2wo" path="res://Scenes/Enemies/dash_enemy.tscn" id="20_j3ci4"]
+[ext_resource type="PackedScene" uid="uid://bxy3uj0cb1f71" path="res://Scenes/Objects/box.tscn" id="22_mdbp8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_blol1"]
 texture = ExtResource("16_rc3n5")
@@ -139,6 +140,12 @@ metadata/_edit_group_ = true
 
 [node name="CharacterBody2D" parent="." unique_id=1111961102 instance=ExtResource("1_nj2kq")]
 position = Vector2(732, 521)
+JUMP_PEAK_TIME = null
+JUMP_FALL_TIME = null
+JUMP_HEIGHT = null
+BOUNCE_PEAK_TIME = null
+BOUNCE_FALL_TIME = null
+BOUNCE_HEIGHT = null
 metadata/_edit_group_ = true
 
 [node name="pursuer" parent="." unique_id=2031184125 instance=ExtResource("5_hua3f")]
@@ -342,6 +349,9 @@ position = Vector2(934, 701)
 
 [node name="Dash_Enemy" parent="." unique_id=1550718148 instance=ExtResource("20_j3ci4")]
 position = Vector2(7441, -3631)
+
+[node name="Box" parent="." unique_id=1511016127 instance=ExtResource("22_mdbp8")]
+position = Vector2(1702, 1059)
 
 [connection signal="life_charge" from="Life_Item" to="CharacterBody2D" method="_on_life_item_life_charge"]
 [connection signal="next_stage" from="Final_Goal" to="." method="_on_final_goal_next_stage"]
