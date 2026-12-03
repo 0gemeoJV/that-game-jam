@@ -43,6 +43,58 @@ region = Rect2(75, 25, 25, 25)
 atlas = ExtResource("2_uo5t8")
 region = Rect2(100, 25, 25, 25)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_uo5t8"]
+atlas = ExtResource("2_uo5t8")
+region = Rect2(0, 75, 25, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eslmy"]
+atlas = ExtResource("2_uo5t8")
+region = Rect2(25, 75, 25, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_chsou"]
+atlas = ExtResource("2_uo5t8")
+region = Rect2(50, 75, 25, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3prxe"]
+atlas = ExtResource("2_uo5t8")
+region = Rect2(75, 75, 25, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x18v8"]
+atlas = ExtResource("2_uo5t8")
+region = Rect2(100, 75, 25, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vbju"]
+atlas = ExtResource("2_uo5t8")
+region = Rect2(125, 75, 25, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5n21"]
+atlas = ExtResource("2_uo5t8")
+region = Rect2(150, 75, 25, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rkbn4"]
+atlas = ExtResource("2_uo5t8")
+region = Rect2(175, 75, 25, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_08gwu"]
+atlas = ExtResource("2_uo5t8")
+region = Rect2(0, 50, 25, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r5ntc"]
+atlas = ExtResource("2_uo5t8")
+region = Rect2(25, 50, 25, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqrwp"]
+atlas = ExtResource("2_uo5t8")
+region = Rect2(50, 50, 25, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m75do"]
+atlas = ExtResource("2_uo5t8")
+region = Rect2(75, 50, 25, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w8yv0"]
+atlas = ExtResource("2_uo5t8")
+region = Rect2(100, 50, 25, 25)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
 animations = [{
 "frames": [{
@@ -61,7 +113,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_f8mtq")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"ball_horizontal",
 "speed": 5.0
 }, {
@@ -81,8 +133,57 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_krkkc")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"ball_vertical",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uo5t8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eslmy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_chsou")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3prxe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x18v8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4vbju")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t5n21")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rkbn4")
+}],
+"loop": 0,
+"name": &"disappearing",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_08gwu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r5ntc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fqrwp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m75do")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w8yv0")
+}],
+"loop": 0,
+"name": &"explode",
 "speed": 5.0
 }]
 
@@ -105,6 +206,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&""]
 }
 
 [sub_resource type="Animation" id="Animation_n4f4f"]
@@ -194,13 +307,84 @@ tracks/1/keys = {
 "values": [0, 1, 2, 3, 4]
 }
 
+[sub_resource type="Animation" id="Animation_8ml8s"]
+resource_name = "disappearing"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"disappearing"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"finish_disappear"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_euxch"]
+resource_name = "explode"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"explode"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_cjqtg"]
 _data = {
 &"RESET": SubResource("Animation_uo5t8"),
 &"ball": SubResource("Animation_n4f4f"),
 &"ball_horizontal": SubResource("Animation_cjqtg"),
 &"ball_rolling": SubResource("Animation_ymq2x"),
-&"ball_vertical": SubResource("Animation_cdsys")
+&"ball_vertical": SubResource("Animation_cdsys"),
+&"disappearing": SubResource("Animation_8ml8s"),
+&"explode": SubResource("Animation_euxch")
 }
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uo5t8"]
@@ -238,6 +422,19 @@ nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_ymq2x")
 nodes/TimeScale/position = Vector2(384, 80)
 node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_frgl6"]
+animation = &"disappearing"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_5pjsn"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_g70bd"]
+nodes/output/position = Vector2(544, 128)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_frgl6")
+nodes/Animation/position = Vector2(128, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_5pjsn")
+nodes/TimeScale/position = Vector2(352, 64)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5drpk"]
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4t6ub"]
@@ -250,14 +447,30 @@ node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_chsou"]
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xawdh"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5vk52"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_uo5t8"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_n4f4f"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cjqtg"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cdsys"]
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_xrivr"]
+states/Start/position = Vector2(88.8, 99.840004)
 states/ball_horizontal/node = SubResource("AnimationNodeBlendTree_cjqtg")
-states/ball_horizontal/position = Vector2(368.4, 134.56)
+states/ball_horizontal/position = Vector2(234.79999, 134.72641)
 states/ball_rolling/node = SubResource("AnimationNodeBlendTree_nr6bw")
 states/ball_rolling/position = Vector2(504.40002, 40)
 states/ball_vertical/node = SubResource("AnimationNodeBlendTree_f8mtq")
-states/ball_vertical/position = Vector2(603.6, 135.2)
-transitions = ["ball_rolling", "ball_horizontal", SubResource("AnimationNodeStateMachineTransition_5drpk"), "ball_horizontal", "ball_vertical", SubResource("AnimationNodeStateMachineTransition_4t6ub"), "ball_rolling", "ball_vertical", SubResource("AnimationNodeStateMachineTransition_xs1qp"), "ball_vertical", "ball_rolling", SubResource("AnimationNodeStateMachineTransition_krkkc"), "ball_vertical", "ball_horizontal", SubResource("AnimationNodeStateMachineTransition_eslmy"), "ball_horizontal", "ball_rolling", SubResource("AnimationNodeStateMachineTransition_chsou")]
+states/ball_vertical/position = Vector2(751.6, 135.168)
+states/disappearing/node = SubResource("AnimationNodeBlendTree_g70bd")
+states/disappearing/position = Vector2(394.8, 232.5592)
+transitions = ["ball_rolling", "ball_horizontal", SubResource("AnimationNodeStateMachineTransition_5drpk"), "ball_horizontal", "ball_vertical", SubResource("AnimationNodeStateMachineTransition_4t6ub"), "ball_rolling", "ball_vertical", SubResource("AnimationNodeStateMachineTransition_xs1qp"), "ball_vertical", "ball_rolling", SubResource("AnimationNodeStateMachineTransition_krkkc"), "ball_vertical", "ball_horizontal", SubResource("AnimationNodeStateMachineTransition_eslmy"), "ball_horizontal", "ball_rolling", SubResource("AnimationNodeStateMachineTransition_chsou"), "ball_horizontal", "disappearing", SubResource("AnimationNodeStateMachineTransition_xawdh"), "disappearing", "ball_horizontal", SubResource("AnimationNodeStateMachineTransition_5vk52"), "disappearing", "ball_rolling", SubResource("AnimationNodeStateMachineTransition_uo5t8"), "ball_rolling", "disappearing", SubResource("AnimationNodeStateMachineTransition_n4f4f"), "disappearing", "ball_vertical", SubResource("AnimationNodeStateMachineTransition_cjqtg"), "ball_vertical", "disappearing", SubResource("AnimationNodeStateMachineTransition_cdsys")]
+graph_offset = Vector2(0, 35.133755)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_13qdw"]
 radius = 49.0408
@@ -274,7 +487,6 @@ position = Vector2(14, 18)
 scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_xrivr")
 animation = &""
-frame = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=323270757 groups=["Ball"]]
 position = Vector2(20, 16)
@@ -322,6 +534,7 @@ tree_root = SubResource("AnimationNodeStateMachine_xrivr")
 anim_player = NodePath("../AnimationPlayer")
 parameters/ball_horizontal/TimeScale/scale = 4.0
 parameters/ball_vertical/TimeScale/scale = 4.0
+parameters/disappearing/TimeScale/scale = 1.7999999999999972
 
 [node name="PortalDetector" type="Area2D" parent="." unique_id=1070897577]
 collision_layer = 16
