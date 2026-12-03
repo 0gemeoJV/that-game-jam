@@ -45,7 +45,8 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 				break
 
 func _on_timer_timeout() -> void:
-	state_machine.start(&"disappearing", true)
+	if has_exploded == false:
+		state_machine.start(&"disappearing", true)
 
 # Esta função é chamada quando qualquer corpo entra no detector de cima
 func _on_jump_detector_body_entered(body: Node2D) -> void:
@@ -88,7 +89,7 @@ func _on_jump_detector_body_entered(body: Node2D) -> void:
 				current_scene.call("spawn_explosion", global_position)
 			else:
 				push_error("The current scene does not provide an explosion pool.")
-			_on_timer_timeout()
+			state_machine.start(&"explode", true)
 
 func _physics_process(delta: float) -> void:
 	if in_water:
