@@ -45,7 +45,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 				break
 
 func _on_timer_timeout() -> void:
-	queue_free()
+	state_machine.start(&"disappearing", true)
 
 # Esta função é chamada quando qualquer corpo entra no detector de cima
 func _on_jump_detector_body_entered(body: Node2D) -> void:
@@ -139,3 +139,6 @@ func _apply_deferred_teleport(destination: Vector2) -> void:
 func _on_portal_detector_area_entered(area: Area2D) -> void:
 	if area.is_in_group('portal') and not area.portal_is_locked:
 		teleport(area)
+		
+func finish_disappear() -> void:
+	queue_free()
