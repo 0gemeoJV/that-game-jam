@@ -140,12 +140,6 @@ metadata/_edit_group_ = true
 
 [node name="CharacterBody2D" parent="." unique_id=1111961102 instance=ExtResource("1_nj2kq")]
 position = Vector2(732, 521)
-JUMP_PEAK_TIME = null
-JUMP_FALL_TIME = null
-JUMP_HEIGHT = null
-BOUNCE_PEAK_TIME = null
-BOUNCE_FALL_TIME = null
-BOUNCE_HEIGHT = null
 metadata/_edit_group_ = true
 
 [node name="pursuer" parent="." unique_id=2031184125 instance=ExtResource("5_hua3f")]
@@ -351,7 +345,7 @@ position = Vector2(934, 701)
 position = Vector2(7441, -3631)
 
 [node name="Box" parent="." unique_id=1511016127 instance=ExtResource("22_mdbp8")]
-position = Vector2(1702, 1059)
+position = Vector2(6008, -3648)
 
 [connection signal="life_charge" from="Life_Item" to="CharacterBody2D" method="_on_life_item_life_charge"]
 [connection signal="next_stage" from="Final_Goal" to="." method="_on_final_goal_next_stage"]

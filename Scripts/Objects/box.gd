@@ -10,11 +10,19 @@ const PUSH_SPEED = 300
 # Cálculo automático da gravidade com base na altura e tempo
 @onready var fall_gravity: float = (2.0 * HEIGHT) / (FALL_TIME * FALL_TIME)
 
+# Nova variável: Altura mínima de queda (em pixels) para a caixa quebrar
+@export var min_break_height: float = 150.0
+
+var was_on_floor: bool = true
+var highest_y_position: float = 0.0
+
 func _physics_process(delta: float) -> void:
 	# Aplica a gravidade no eixo Y
 	velocity.y += fall_gravity * delta 
+	
 	# Executa a lógica de empurrão a cada quadro
 	# ESSENCIAL: Aplica os movimentos e calcula as colisões
+	detecting_fall()
 	move_and_slide()
 
 	# Reseta a velocidade horizontal para a caixa parar quando não estiver sendo empurrada
@@ -22,3 +30,23 @@ func _physics_process(delta: float) -> void:
 
 func handle_push(direction: Vector2):
 	velocity.x = direction.x * PUSH_SPEED
+
+func detecting_fall():
+	var on_floor = is_on_floor()
+	if on_floor: 
+		# Se a caixa acabou de aterrissar neste frame
+		if not was_on_floor:
+			# Calcula a distância da queda (no Godot, Y cresce para baixo)
+			var fall_distance = global_position.y - highest_y_position
+			if fall_distance >= min_break_height:
+				print("quebrou")
+				# Aqui você poderá colocar efeitos ou destruir a caixa depois (ex: queue_free())
+		# Enquanto estiver no chão, atualiza a referência de altura
+		highest_y_position = global_position.y
+	else:
+		# Enquanto estiver no ar, rastreia o ponto mais alto (menor valor de Y)
+		if global_position.y < highest_y_position:
+			highest_y_position = global_position.y
+	#atualiza a variável was_on_floor para o próximo frame
+	was_on_floor = on_floor
+	pass
