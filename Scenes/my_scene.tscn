@@ -20,7 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://dseuut0b4e8f4" path="res://Huds/Menus/title_screen.tscn" id="18_title_screen"]
 [ext_resource type="PackedScene" uid="uid://coeqhx5qp5kmf" path="res://Scenes/Objects/electric_conductor.tscn" id="19_8bjac"]
 [ext_resource type="PackedScene" uid="uid://cyxucryrvm4s6" path="res://Scenes/Objects/door_coins.tscn" id="20_2tju7"]
-[ext_resource type="PackedScene" uid="uid://cwm15lfp5o2wo" path="res://Scenes/Enemies/dash_enemy.tscn" id="20_j3ci4"]
+[ext_resource type="PackedScene" uid="uid://bbvl1o2rnqo75" path="res://Scenes/Enemies/enemy_dash.tscn" id="22_763eg"]
 [ext_resource type="PackedScene" uid="uid://bxy3uj0cb1f71" path="res://Scenes/Objects/box.tscn" id="22_mdbp8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_blol1"]
@@ -341,11 +341,11 @@ position = Vector2(1318, 468)
 [node name="ElectricConductor" parent="." unique_id=2009210765 instance=ExtResource("19_8bjac")]
 position = Vector2(934, 701)
 
-[node name="Dash_Enemy" parent="." unique_id=1550718148 instance=ExtResource("20_j3ci4")]
-position = Vector2(7441, -3631)
-
 [node name="Box" parent="." unique_id=1511016127 instance=ExtResource("22_mdbp8")]
 position = Vector2(6008, -3648)
+
+[node name="enemy_dash" parent="." unique_id=1194990532 groups=["enemies", "land_pursuer"] instance=ExtResource("22_763eg")]
+position = Vector2(2774, 202)
 
 [connection signal="life_charge" from="Life_Item" to="CharacterBody2D" method="_on_life_item_life_charge"]
 [connection signal="next_stage" from="Final_Goal" to="." method="_on_final_goal_next_stage"]

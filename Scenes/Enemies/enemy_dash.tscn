@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bbvl1o2rnqo75"]
+
+[ext_resource type="Texture2D" uid="uid://ji3t04yclj3h" path="res://icon.svg" id="1_msf62"]
+[ext_resource type="Script" uid="uid://j44y7qq0mu5" path="res://Scripts/Enemies/enemy_dash.gd" id="1_s8c38"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(121, 121)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
+size = Vector2(1031, 217)
+
+[node name="enemy_dash" type="CharacterBody2D" unique_id=1194990532]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_s8c38")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=89066613]
+texture = ExtResource("1_msf62")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=255738842]
+position = Vector2(-1.5, 0.5)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="AreaDash" type="Area2D" parent="." unique_id=490781535]
+collision_layer = 4
+collision_mask = 19
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDash" unique_id=1445882403]
+position = Vector2(0.5, -57.5)
+shape = SubResource("RectangleShape2D_13qdw")
+
+[connection signal="body_entered" from="AreaDash" to="." method="_on_area_dash_body_entered"]
