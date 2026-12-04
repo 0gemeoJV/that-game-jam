@@ -32,6 +32,10 @@ var current_target: Node2D = null
 var walk_timer: float = 0.0           # Cronômetro para contar os 2 segundos
 var walk_direction: float = 1.0       # 1 para direita, -1 para esquerda
 
+#variáveis para controlar e decidir o foco do enemy_dash
+var focus_target: Node2D = null
+
+
 func _physics_process(delta: float) -> void:
 	velocity.y += fall_gravity * delta
 	aplicar_movimento(delta)
@@ -39,10 +43,21 @@ func _physics_process(delta: float) -> void:
 	pass
 
 func checking() -> Node2D:
+	var player_target: Node2D = null
+	
 	for body in dash_area.get_overlapping_bodies():
-		if body.is_in_group("Player") or body.is_in_group("Ball"):
-			return body
-	return null	
+		# Ignora corpos que já foram deletados (como a bola que deu queue_free)
+		if not is_instance_valid(body):
+			continue
+			
+		# Prioridade máxima para a Bola
+		if body.is_in_group("Ball"):
+			return body 
+		# Guarda o Player caso não haja bola, mas continua procurando caso a bola apareça
+		elif body.is_in_group("Player"):
+			player_target = body
+			
+	return player_target
 
 func aplicar_movimento(delta: float) -> void:
 	match current_dash_state:
@@ -97,12 +112,13 @@ func walking(delta:float):
 			
 	# Opcional: Se bater numa parede, inverte imediatamente para não ficar travado
 	if is_on_wall():
-		walk_direction *= -1.0
-		walk_timer = 0.0
+		if get_wall_normal().x != walk_direction:
+			walk_direction *= -1.0
+			walk_timer = 0.0
 	
 
 func _on_area_dash_body_entered(body: Node2D) -> void:
-	if current_dash_state == DashState.NORMAL and body.is_in_group("Player") or body.is_in_group("Ball"):
+	if current_dash_state == DashState.NORMAL and (body.is_in_group("Player") or body.is_in_group("Ball")):
 		dash_anticipation(body)
 		#print('animação de aviso de dash')
 		#print('E então Dash')
@@ -173,7 +189,6 @@ func escolher_proximo_alvo():
 			novo_player = target
 			
 	if nova_bola != null:
-		
 		current_target = nova_bola
 		#print("Novo alvo definido (Bola): ", current_target)
 	elif novo_player != null:
