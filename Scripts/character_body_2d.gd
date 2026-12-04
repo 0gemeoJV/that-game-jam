@@ -408,7 +408,6 @@ func _on_life_item_life_charge() -> void:
 
 #função para aplicar o empurrão 
 func push_box():
-
 	var input_axis := Input.get_axis("ui_left", "ui_right")
 	# Se o player não estiver pressionando para andar, ele não empurra a caixa
 	if input_axis == 0:
@@ -417,6 +416,7 @@ func push_box():
 	for objects in get_slide_collision_count():
 		var collision = get_slide_collision(objects)
 		if collision.get_collider() is Boxes:
+			state_machine.travel("pushing")
 			collision.get_collider().handle_push(-collision.get_normal())
 
 func prepare_for_ending() -> bool:

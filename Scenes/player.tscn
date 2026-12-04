@@ -132,6 +132,22 @@ region = Rect2(208, 40, 26, 20)
 atlas = ExtResource("2_cvnsp")
 region = Rect2(208, 60, 26, 20)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_bi64h"]
+atlas = ExtResource("2_cvnsp")
+region = Rect2(260, 0, 26, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vlem"]
+atlas = ExtResource("2_cvnsp")
+region = Rect2(260, 20, 26, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8eeqe"]
+atlas = ExtResource("2_cvnsp")
+region = Rect2(260, 40, 26, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5x828"]
+atlas = ExtResource("2_cvnsp")
+region = Rect2(260, 60, 26, 20)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_7dp3o"]
 atlas = ExtResource("2_cvnsp")
 region = Rect2(78, 0, 26, 20)
@@ -309,6 +325,23 @@ animations = [{
 "loop": 1,
 "name": &"jump_shoot",
 "speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bi64h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3vlem")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8eeqe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5x828")
+}],
+"loop": 1,
+"name": &"pushing",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -620,6 +653,36 @@ tracks/2/keys = {
 "values": [0, 1, 2, 3]
 }
 
+[sub_resource type="Animation" id="Animation_c1k8q"]
+resource_name = "pushing"
+length = 4.0
+loop_mode = 1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"pushing"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
 [sub_resource type="Animation" id="Animation_fkybt"]
 resource_name = "run"
 length = 4.0
@@ -746,6 +809,7 @@ _data = {
 &"idle": SubResource("Animation_6t5aa"),
 &"jump": SubResource("Animation_vgqql"),
 &"jump_shoot": SubResource("Animation_f1ek2"),
+&"pushing": SubResource("Animation_c1k8q"),
 &"run": SubResource("Animation_fkybt"),
 &"run_shoot": SubResource("Animation_x3wgy"),
 &"shoot": SubResource("Animation_3smsa")
@@ -829,6 +893,19 @@ nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_gymyn")
 nodes/TimeScale/position = Vector2(272, 128)
 node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8erm5"]
+animation = &"pushing"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_f1ek2"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_tx1dd"]
+nodes/output/position = Vector2(400, 128)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_8erm5")
+nodes/Animation/position = Vector2(32, 64)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_f1ek2")
+nodes/TimeScale/position = Vector2(224, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fkybt"]
 animation = &"run"
 
@@ -900,6 +977,10 @@ switch_mode = 2
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_igrcy"]
 switch_mode = 2
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fs7ks"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_l6n3p"]
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_b1lj4"]
 states/Die/node = SubResource("AnimationNodeAnimation_3smsa")
 states/Die/position = Vector2(682.8, 297.8783)
@@ -916,14 +997,16 @@ states/jump/node = SubResource("AnimationNodeBlendTree_fkybt")
 states/jump/position = Vector2(323.75998, 177.59999)
 states/jump_shoot/node = SubResource("AnimationNodeBlendTree_pu2lt")
 states/jump_shoot/position = Vector2(324.7776, 283.47827)
+states/pushing/node = SubResource("AnimationNodeBlendTree_tx1dd")
+states/pushing/position = Vector2(341.82956, -40.19798)
 states/run/node = SubResource("AnimationNodeBlendTree_3smsa")
 states/run/position = Vector2(483.6, 55.854076)
 states/run_shoot/node = SubResource("AnimationNodeBlendTree_x3wgy")
 states/run_shoot/position = Vector2(663.6, 50.4)
 states/shoot/node = SubResource("AnimationNodeBlendTree_7dp3o")
 states/shoot/position = Vector2(166.16, 177.59999)
-transitions = ["idle", "run", SubResource("AnimationNodeStateMachineTransition_f1ek2"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_tx1dd"), "idle", "jump", SubResource("AnimationNodeStateMachineTransition_x3wgy"), "jump", "idle", SubResource("AnimationNodeStateMachineTransition_3smsa"), "jump", "fall", SubResource("AnimationNodeStateMachineTransition_h4iuc"), "fall", "jump", SubResource("AnimationNodeStateMachineTransition_fd4e3"), "idle", "shoot", SubResource("AnimationNodeStateMachineTransition_cvnsp"), "shoot", "idle", SubResource("AnimationNodeStateMachineTransition_6t5aa"), "run", "run_shoot", SubResource("AnimationNodeStateMachineTransition_gymyn"), "run_shoot", "run", SubResource("AnimationNodeStateMachineTransition_pu2lt"), "jump", "jump_shoot", SubResource("AnimationNodeStateMachineTransition_ukyrk"), "jump_shoot", "jump", SubResource("AnimationNodeStateMachineTransition_7dp3o"), "fall", "fall_shoot", SubResource("AnimationNodeStateMachineTransition_qqcod"), "fall_shoot", "fall", SubResource("AnimationNodeStateMachineTransition_igrcy")]
-graph_offset = Vector2(39.82955, 131.11708)
+transitions = ["idle", "run", SubResource("AnimationNodeStateMachineTransition_f1ek2"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_tx1dd"), "idle", "jump", SubResource("AnimationNodeStateMachineTransition_x3wgy"), "jump", "idle", SubResource("AnimationNodeStateMachineTransition_3smsa"), "jump", "fall", SubResource("AnimationNodeStateMachineTransition_h4iuc"), "fall", "jump", SubResource("AnimationNodeStateMachineTransition_fd4e3"), "idle", "shoot", SubResource("AnimationNodeStateMachineTransition_cvnsp"), "shoot", "idle", SubResource("AnimationNodeStateMachineTransition_6t5aa"), "run", "run_shoot", SubResource("AnimationNodeStateMachineTransition_gymyn"), "run_shoot", "run", SubResource("AnimationNodeStateMachineTransition_pu2lt"), "jump", "jump_shoot", SubResource("AnimationNodeStateMachineTransition_ukyrk"), "jump_shoot", "jump", SubResource("AnimationNodeStateMachineTransition_7dp3o"), "fall", "fall_shoot", SubResource("AnimationNodeStateMachineTransition_qqcod"), "fall_shoot", "fall", SubResource("AnimationNodeStateMachineTransition_igrcy"), "idle", "pushing", SubResource("AnimationNodeStateMachineTransition_fs7ks"), "pushing", "idle", SubResource("AnimationNodeStateMachineTransition_l6n3p")]
+graph_offset = Vector2(39.517574, -143.0769)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
 size = Vector2(65, 74.5)
@@ -970,6 +1053,7 @@ parameters/fall_shoot/TimeScale/scale = 20.0
 parameters/idle/TimeScale/scale = 10.0
 parameters/jump/TimeScale/scale = 10.0
 parameters/jump_shoot/TimeScale/scale = 20.0
+parameters/pushing/TimeScale/scale = 10.0
 parameters/run/TimeScale/scale = 10.0
 parameters/run_shoot/TimeScale/scale = 20.0
 parameters/shoot/TimeScale/scale = 20.0
