@@ -1,18 +1,110 @@
 [gd_scene format=3 uid="uid://bxy3uj0cb1f71"]
 
 [ext_resource type="Script" uid="uid://cl1g1td5ppf6l" path="res://Scripts/Objects/box.gd" id="1_kgpns"]
-[ext_resource type="Texture2D" uid="uid://ji3t04yclj3h" path="res://icon.svg" id="1_l3gw4"]
+[ext_resource type="Texture2D" uid="uid://c2ebilrxvm2t0" path="res://Sprites/Objects/Boxes/box_sewage.png" id="2_kgpns"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(121, 125)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_8s7be"]
+atlas = ExtResource("2_kgpns")
+region = Rect2(0, 0, 26, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cg3po"]
+atlas = ExtResource("2_kgpns")
+region = Rect2(26, 0, 26, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kcfls"]
+atlas = ExtResource("2_kgpns")
+region = Rect2(52, 0, 26, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ae587"]
+atlas = ExtResource("2_kgpns")
+region = Rect2(78, 0, 26, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8s7be")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cg3po")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kcfls")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ae587")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_1ic13"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_55ba1"]
+resource_name = "box_idle"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6ou7y"]
+_data = {
+&"RESET": SubResource("Animation_1ic13"),
+&"box_idle": SubResource("Animation_55ba1")
+}
+
 [node name="Box" type="CharacterBody2D" unique_id=1511016127]
 collision_mask = 3
 script = ExtResource("1_kgpns")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=521765396]
-texture = ExtResource("1_l3gw4")
+pieces = PackedStringArray("res://Sprites/Objects/Boxes/boxes_pieces/sewage_piecesbox/sewage_boxpieces1.png", "res://Sprites/Objects/Boxes/boxes_pieces/sewage_piecesbox/sewage_boxpieces2.png", "res://Sprites/Objects/Boxes/boxes_pieces/sewage_piecesbox/sewage_boxpieces3.png", "res://Sprites/Objects/Boxes/boxes_pieces/sewage_piecesbox/sewage_boxpieces4.png", "res://Sprites/Objects/Boxes/boxes_pieces/sewage_piecesbox/sewage_boxpieces5.png", "res://Sprites/Objects/Boxes/boxes_pieces/sewage_piecesbox/sewage_boxpieces.png")
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=535061643]
 position = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1936858976]
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_xrivr")
+frame = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1505138392]
+libraries/ = SubResource("AnimationLibrary_6ou7y")
