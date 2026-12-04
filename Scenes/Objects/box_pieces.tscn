@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://vgdcmllbo4xa"]
+
+[ext_resource type="Script" uid="uid://cltxdvnqm7ha1" path="res://Scripts/Prefabs/box_pieces.gd" id="1_fsclm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+
+[node name="BoxPieces" type="RigidBody2D" unique_id=1386306389]
+collision_layer = 4096
+collision_mask = 0
+script = ExtResource("1_fsclm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=42651541]
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="notifier" type="VisibleOnScreenNotifier2D" parent="." unique_id=149648445]
+
+[node name="texture" type="Sprite2D" parent="." unique_id=1522053778]
+scale = Vector2(6, 6)
+
+[connection signal="screen_exited" from="notifier" to="." method="_on_notifier_screen_exited"]
