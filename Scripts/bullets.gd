@@ -9,10 +9,10 @@ var force_float : float = 350.0
 # Variável para guardar o limite de altura da água
 var water_surface_y: float = 0.0
 
-#variáveis para controlar a colisão da bola com o player
+#variável para controlar a colisão da bola com o player
 #para quando a bola estiver desaparecendo ou estourando
 var is_timeout = false #se a bola estiver se preparando para sumir irá receber true
-#var player_body: Node2D = null #recebe o corpo do player
+
 
 #@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var rayDown: RayCast2D = $RayDown
@@ -102,13 +102,7 @@ func _on_jump_detector_body_entered(body: Node2D) -> void:
 			state_machine.start(&"explode", true)
 
 func _physics_process(delta: float) -> void:
-	
-	if is_timeout == true:
-		#collision_ball.disabled = true
-	
-		print('Não colide mais com o player')
-		
-	
+
 	if in_water:
 		# Exemplo simples: diminui a velocidade horizontal por causa da resistência da água
 		linear_velocity.x = move_toward(linear_velocity.x, 0, 400 * delta)
@@ -120,9 +114,18 @@ func _physics_process(delta: float) -> void:
 			apply_central_force(Vector2(0, -100.0))
 		else:
 			# Se chegou no topo ou passou, zera a velocidade vertical e trava na posição da superfície
-			linear_velocity.y = 0
-			gravity_scale = 0.0 # Desativa a gravidade para ela flutuar estática
-			global_position.y = water_surface_y # Garante que ela fique exatamente na linha do topo
+			# Aproxima a bala da superfície em passos por frame para evitar um reposicionamento brusco.
+			var correction := water_surface_y - global_position.y
+			var step := 80.0 * delta
+
+			if correction > step:
+				global_position.y += step
+			else:
+				# Ao alcançar a superfície, alinha a posição e interrompe o movimento vertical e a gravidade.
+				global_position.y = water_surface_y
+				linear_velocity.y = 0.0
+				gravity_scale = 0.0 # Desativa a gravidade para ela flutuar estática
+				#global_position.y = water_surface_y # Garante que ela fique exatamente na linha do topo
 
 # Agora a água passa a posição do topo para a bola
 func inside_water(surface_y: float):
