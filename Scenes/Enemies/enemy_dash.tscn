@@ -1,25 +1,396 @@
 [gd_scene format=3 uid="uid://bbvl1o2rnqo75"]
 
-[ext_resource type="Texture2D" uid="uid://ji3t04yclj3h" path="res://icon.svg" id="1_msf62"]
 [ext_resource type="Script" uid="uid://j44y7qq0mu5" path="res://Scripts/Enemies/enemy_dash.gd" id="1_s8c38"]
+[ext_resource type="Texture2D" uid="uid://c1xq3iabldwak" path="res://Sprites/Enemies/Dashbot.png" id="2_s8c38"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
-size = Vector2(121, 121)
+size = Vector2(85, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmax0"]
+atlas = ExtResource("2_s8c38")
+region = Rect2(0, 64, 26, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8kb86"]
+atlas = ExtResource("2_s8c38")
+region = Rect2(26, 64, 26, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_38u0y"]
+atlas = ExtResource("2_s8c38")
+region = Rect2(52, 64, 26, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_661cp"]
+atlas = ExtResource("2_s8c38")
+region = Rect2(78, 64, 26, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mdms3"]
+atlas = ExtResource("2_s8c38")
+region = Rect2(0, 32, 26, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekkdt"]
+atlas = ExtResource("2_s8c38")
+region = Rect2(26, 32, 26, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_41wx6"]
+atlas = ExtResource("2_s8c38")
+region = Rect2(52, 32, 26, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uovld"]
+atlas = ExtResource("2_s8c38")
+region = Rect2(78, 32, 26, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxkpe"]
+atlas = ExtResource("2_s8c38")
+region = Rect2(0, 48, 26, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3dar7"]
+atlas = ExtResource("2_s8c38")
+region = Rect2(26, 48, 26, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2iyw6"]
+atlas = ExtResource("2_s8c38")
+region = Rect2(52, 48, 26, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5hmtf"]
+atlas = ExtResource("2_s8c38")
+region = Rect2(78, 48, 26, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kmmgf"]
+atlas = ExtResource("2_s8c38")
+region = Rect2(0, 0, 26, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v5oom"]
+atlas = ExtResource("2_s8c38")
+region = Rect2(26, 0, 26, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ip7x3"]
+atlas = ExtResource("2_s8c38")
+region = Rect2(52, 0, 26, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c0dc1"]
+atlas = ExtResource("2_s8c38")
+region = Rect2(78, 0, 26, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bo0cu"]
+atlas = ExtResource("2_s8c38")
+region = Rect2(0, 16, 26, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_63hpq"]
+atlas = ExtResource("2_s8c38")
+region = Rect2(26, 16, 26, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bf5ec"]
+atlas = ExtResource("2_s8c38")
+region = Rect2(52, 16, 26, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0swm"]
+atlas = ExtResource("2_s8c38")
+region = Rect2(78, 16, 26, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cmax0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8kb86")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_38u0y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_661cp")
+}],
+"loop": 1,
+"name": &"braking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdms3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ekkdt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_41wx6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uovld")
+}],
+"loop": 1,
+"name": &"charging",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fxkpe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3dar7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2iyw6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5hmtf")
+}],
+"loop": 1,
+"name": &"dash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kmmgf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v5oom")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ip7x3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c0dc1")
+}],
+"loop": 1,
+"name": &"walking_blue",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bo0cu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_63hpq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bf5ec")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v0swm")
+}],
+"loop": 1,
+"name": &"walking_red",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
 size = Vector2(1031, 217)
+
+[sub_resource type="Animation" id="Animation_332r6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"walking_blue"]
+}
+
+[sub_resource type="Animation" id="Animation_rxvqi"]
+resource_name = "braking"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"braking"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_ot7be"]
+resource_name = "charging"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"charging"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_h4gyt"]
+resource_name = "dash"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"dash"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_b0lmw"]
+resource_name = "walking_blue"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"walking_blue"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_l81bd"]
+resource_name = "walking_red"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"walking_red"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qv52l"]
+_data = {
+&"RESET": SubResource("Animation_332r6"),
+&"braking": SubResource("Animation_rxvqi"),
+&"charging": SubResource("Animation_ot7be"),
+&"dash": SubResource("Animation_h4gyt"),
+&"walking_blue": SubResource("Animation_b0lmw"),
+&"walking_red": SubResource("Animation_l81bd")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m3sbi"]
+animation = &"walking_blue"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_csmgb"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_t5so7"]
+nodes/output/position = Vector2(512, 80)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_m3sbi")
+nodes/Animation/position = Vector2(80, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_csmgb")
+nodes/TimeScale/position = Vector2(304, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_xrivr"]
+states/Start/position = Vector2(154.4, 100.32)
+states/walking_blue/node = SubResource("AnimationNodeBlendTree_t5so7")
+states/walking_blue/position = Vector2(330, 85.6)
 
 [node name="enemy_dash" type="CharacterBody2D" unique_id=1194990532]
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_s8c38")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=89066613]
-texture = ExtResource("1_msf62")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=255738842]
-position = Vector2(-1.5, 0.5)
+position = Vector2(17.5, 3)
 shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1680296380]
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_xrivr")
+animation = &"walking_blue"
+frame = 1
 
 [node name="AreaDash" type="Area2D" parent="." unique_id=490781535]
 collision_layer = 4
@@ -28,5 +399,13 @@ collision_mask = 19
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDash" unique_id=1445882403]
 position = Vector2(0.5, -57.5)
 shape = SubResource("RectangleShape2D_13qdw")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=826841507]
+libraries/ = SubResource("AnimationLibrary_qv52l")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1304592192]
+tree_root = SubResource("AnimationNodeStateMachine_xrivr")
+anim_player = NodePath("../AnimationPlayer")
+parameters/walking_blue/TimeScale/scale = 1.0
 
 [connection signal="body_entered" from="AreaDash" to="." method="_on_area_dash_body_entered"]

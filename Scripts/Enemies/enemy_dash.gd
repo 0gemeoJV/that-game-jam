@@ -18,7 +18,8 @@ var targets_in_vision: Array[Node2D] = []
 var current_target: Node2D = null
 
 @onready var dash_area: Area2D = $AreaDash
-@onready var animated_sprite = $Sprite2D
+@onready var animation_tree = $AnimationTree
+@onready var state_machine = animation_tree.get("parameters/playback")
 
 # Variáveis para cuidar da gravidade
 @export_range(0.01, 5.0, 0.01) var FALL_TIME: float = 0.4
@@ -76,8 +77,6 @@ func aplicar_movimento(delta: float) -> void:
 			var target_inside = checking() #variável para checar se há alguém dentro
 			if target_inside != null:
 				dash_direction = sign(target_inside.global_position.x - global_position.x)
-				if dash_direction != 0:
-					animated_sprite.flip_h = dash_direction < 0
 			
 		DashState.DASHING:
 			# Move em alta velocidade na direção travada, ignorando novos inputs ou flips
@@ -106,9 +105,7 @@ func walking(delta:float):
 	# Aplica a velocidade horizontal
 	velocity.x = walk_direction * walk_speed
 			
-	# Vira o sprite dependendo da direção do movimento
-	if walk_direction != 0:
-		animated_sprite.flip_h = walk_direction < 0
+	
 			
 	# Opcional: Se bater numa parede, inverte imediatamente para não ficar travado
 	if is_on_wall():
@@ -129,8 +126,7 @@ func dash_anticipation(target: Node2D):
 #	is_walking = false # Pausa a caminhada normal durante o dash
 	
 	dash_direction = sign(target.global_position.x - global_position.x)
-	if dash_direction != 0:
-		animated_sprite.flip_h = dash_direction < 0
+	
 		
 	# Toca animação de antecipação 
 	#state_machine.travel("dash_anticipation") # Substitua pelo nome real da sua animação
