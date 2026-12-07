@@ -521,6 +521,7 @@ position = Vector2(14, 18)
 scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_xrivr")
 animation = &""
+frame = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=323270757 groups=["Ball"]]
 position = Vector2(20, 16)
