@@ -193,7 +193,6 @@ func _physics_process(delta: float) -> void:
 	if is_dead:
 		velocity += get_gravity() * delta
 		move_and_slide()
-		
 		# Respawns after the death animation has carried the player off-screen.
 		if global_position.y > 1000:
 			GameManager.respawn_player(self)
