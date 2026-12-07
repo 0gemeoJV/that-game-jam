@@ -10,7 +10,7 @@ func _on_body_entered(body: Node2D) -> void:
 		var target_position = spawn_marker.global_position if spawn_marker else global_position
 		GameManager.set_checkpoint(target_position)
 		
-		print("Checkpoint ativado na posição: ", target_position)
+		#print("Checkpoint ativado na posição: ", target_position)
 		
 		# CORREÇÃO: Usa set_deferred para evitar o conflito com o sinal de física
 		set_deferred("monitoring", false)

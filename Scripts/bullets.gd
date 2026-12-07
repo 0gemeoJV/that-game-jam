@@ -9,6 +9,11 @@ var force_float : float = 350.0
 # Variável para guardar o limite de altura da água
 var water_surface_y: float = 0.0
 
+#variáveis para controlar a colisão da bola com o player
+#para quando a bola estiver desaparecendo ou estourando
+var is_timeout = false #se a bola estiver se preparando para sumir irá receber true
+#var player_body: Node2D = null #recebe o corpo do player
+
 #@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var rayDown: RayCast2D = $RayDown
 @onready var rayRight: RayCast2D = $RayRight
@@ -19,6 +24,7 @@ var water_surface_y: float = 0.0
 
 
 func _ready() -> void:
+	is_timeout = false
 	# Aplica o impulso inicial assim que a bala nasce
 	# O eixo Y começa em 0 para ela ir reto, e a gravidade cuida de fazê-la cair depois
 	animation_tree.active = true
@@ -46,10 +52,13 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 
 func _on_timer_timeout() -> void:
 	if has_exploded == false:
+		is_timeout = true
 		state_machine.start(&"disappearing", true)
 
 # Esta função é chamada quando qualquer corpo entra no detector de cima
 func _on_jump_detector_body_entered(body: Node2D) -> void:
+	if is_timeout == true:
+		return
 	# Verifica se o corpo que colidiu é o Player (baseado no nome ou grupo)
 	if body.is_in_group("Player"):
 		# Chama uma função de impulso no player que vamos criar agora
@@ -82,6 +91,7 @@ func _on_jump_detector_body_entered(body: Node2D) -> void:
 		if body.has_method("bounce"):
 			body.bounce() 
 	if body.name == "pursuer_water" or body.is_in_group("Spikes"):
+		is_timeout = true
 		if not has_exploded:
 			has_exploded = true
 			var current_scene := get_tree().current_scene
@@ -92,6 +102,13 @@ func _on_jump_detector_body_entered(body: Node2D) -> void:
 			state_machine.start(&"explode", true)
 
 func _physics_process(delta: float) -> void:
+	
+	if is_timeout == true:
+		#collision_ball.disabled = true
+	
+		print('Não colide mais com o player')
+		
+	
 	if in_water:
 		# Exemplo simples: diminui a velocidade horizontal por causa da resistência da água
 		linear_velocity.x = move_toward(linear_velocity.x, 0, 400 * delta)
