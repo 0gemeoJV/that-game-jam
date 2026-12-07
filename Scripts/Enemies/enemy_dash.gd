@@ -19,6 +19,7 @@ var current_target: Node2D = null
 
 @onready var dash_area: Area2D = $AreaDash
 @onready var animation_tree = $AnimationTree
+@onready var animated_sprite = $AnimatedSprite2D
 @onready var state_machine = animation_tree.get("parameters/playback")
 
 # Variáveis para cuidar da gravidade
@@ -68,7 +69,7 @@ func aplicar_movimento(delta: float) -> void:
 			#print('move pra lá e pra cá')
 			
 		DashState.ANTICIPATION:# Aqui ele fica parado preparando o dash
-			
+
 			velocity.x = move_toward(velocity.x, 0, ACCELERATION * delta)
 			if not is_on_floor():
 				velocity += get_gravity() * delta
@@ -77,7 +78,7 @@ func aplicar_movimento(delta: float) -> void:
 			var target_inside = checking() #variável para checar se há alguém dentro
 			if target_inside != null:
 				dash_direction = sign(target_inside.global_position.x - global_position.x)
-			
+		
 		DashState.DASHING:
 			# Move em alta velocidade na direção travada, ignorando novos inputs ou flips
 			velocity.x = dash_direction * dash_speed
@@ -95,6 +96,7 @@ func aplicar_movimento(delta: float) -> void:
 
 func walking(delta:float):
 # Acumula o tempo delta
+	
 	walk_timer += delta
 			
 	# A cada 2 segundos, inverte a direção
@@ -104,8 +106,10 @@ func walking(delta:float):
 			
 	# Aplica a velocidade horizontal
 	velocity.x = walk_direction * walk_speed
-			
 	
+	if walk_direction != 0:
+		animated_sprite.flip_h = walk_direction < 0
+	state_machine.travel("walking_blue")
 			
 	# Opcional: Se bater numa parede, inverte imediatamente para não ficar travado
 	if is_on_wall():
@@ -124,10 +128,10 @@ func _on_area_dash_body_entered(body: Node2D) -> void:
 func dash_anticipation(target: Node2D):
 	current_dash_state = DashState.ANTICIPATION
 #	is_walking = false # Pausa a caminhada normal durante o dash
-	
 	dash_direction = sign(target.global_position.x - global_position.x)
-	
-		
+	if dash_direction != 0:
+		animated_sprite.flip_h = dash_direction < 0
+	state_machine.travel("charging")
 	# Toca animação de antecipação 
 	#state_machine.travel("dash_anticipation") # Substitua pelo nome real da sua animação
 	
@@ -138,6 +142,9 @@ func dash_anticipation(target: Node2D):
 		#print('Oi')
 
 func dash():
+	if dash_direction != 0:
+		animated_sprite.flip_h = dash_direction < 0
+	state_machine.travel("dash")
 	current_dash_state = DashState.DASHING
 	# Toca animação de movimento rápido
 	#state_machine.travel("dashing") # Substitua pelo nome real
@@ -151,7 +158,7 @@ func dash():
 func dash_recover():
 	current_dash_state = DashState.RECOVERY
 	# Toca animação de pós-dash / cansaço
-	#state_machine.travel("dash_recovery") # Substitua pelo nome real
+	state_machine.travel("braking")
 	
 	# Timer da recuperação
 	await get_tree().create_timer(0.5).timeout

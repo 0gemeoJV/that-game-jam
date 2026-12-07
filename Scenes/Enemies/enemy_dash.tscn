@@ -359,6 +359,45 @@ _data = {
 &"walking_red": SubResource("Animation_l81bd")
 }
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8kb86"]
+animation = &"braking"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_38u0y"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_661cp"]
+nodes/output/position = Vector2(368, 112)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_8kb86")
+nodes/Animation/position = Vector2(32, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_38u0y")
+nodes/TimeScale/position = Vector2(208, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s8c38"]
+animation = &"charging"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_cmax0"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_8kb86"]
+nodes/output/position = Vector2(400, 112)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_s8c38")
+nodes/Animation/position = Vector2(48, 48)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_cmax0")
+nodes/TimeScale/position = Vector2(240, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cmax0"]
+animation = &"dash"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_8kb86"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_38u0y"]
+nodes/output/position = Vector2(416, 112)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_cmax0")
+nodes/Animation/position = Vector2(48, 64)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_8kb86")
+nodes/TimeScale/position = Vector2(240, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m3sbi"]
 animation = &"walking_blue"
 
@@ -372,10 +411,35 @@ nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_csmgb")
 nodes/TimeScale/position = Vector2(304, 80)
 node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_38u0y"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_661cp"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mdms3"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ekkdt"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_41wx6"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_uovld"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fxkpe"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3dar7"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2iyw6"]
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_xrivr"]
-states/Start/position = Vector2(154.4, 100.32)
+states/Start/position = Vector2(77.59999, 99.743996)
+states/braking/node = SubResource("AnimationNodeBlendTree_661cp")
+states/braking/position = Vector2(234, 136.8)
+states/charging/node = SubResource("AnimationNodeBlendTree_8kb86")
+states/charging/position = Vector2(583.60004, 124)
+states/dash/node = SubResource("AnimationNodeBlendTree_38u0y")
+states/dash/position = Vector2(402.384, 192)
 states/walking_blue/node = SubResource("AnimationNodeBlendTree_t5so7")
-states/walking_blue/position = Vector2(330, 85.6)
+states/walking_blue/position = Vector2(402.62463, 69.728004)
+transitions = ["walking_blue", "charging", SubResource("AnimationNodeStateMachineTransition_38u0y"), "charging", "walking_blue", SubResource("AnimationNodeStateMachineTransition_661cp"), "charging", "dash", SubResource("AnimationNodeStateMachineTransition_mdms3"), "dash", "charging", SubResource("AnimationNodeStateMachineTransition_ekkdt"), "dash", "walking_blue", SubResource("AnimationNodeStateMachineTransition_41wx6"), "walking_blue", "dash", SubResource("AnimationNodeStateMachineTransition_uovld"), "braking", "walking_blue", SubResource("AnimationNodeStateMachineTransition_fxkpe"), "braking", "dash", SubResource("AnimationNodeStateMachineTransition_3dar7"), "dash", "braking", SubResource("AnimationNodeStateMachineTransition_2iyw6")]
 
 [node name="enemy_dash" type="CharacterBody2D" unique_id=1194990532]
 collision_layer = 4
@@ -406,6 +470,9 @@ libraries/ = SubResource("AnimationLibrary_qv52l")
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1304592192]
 tree_root = SubResource("AnimationNodeStateMachine_xrivr")
 anim_player = NodePath("../AnimationPlayer")
-parameters/walking_blue/TimeScale/scale = 1.0
+parameters/braking/TimeScale/scale = 1.5
+parameters/charging/TimeScale/scale = 1.0
+parameters/dash/TimeScale/scale = 1.5
+parameters/walking_blue/TimeScale/scale = 1.3999999999999986
 
 [connection signal="body_entered" from="AreaDash" to="." method="_on_area_dash_body_entered"]
