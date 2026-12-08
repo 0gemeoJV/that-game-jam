@@ -9,9 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://bvvr2n16og857" path="res://Sprites/Objects/Boxes/boxes_pieces/sewage_piecesbox/sewage_boxpieces4.png" id="6_vkka6"]
 [ext_resource type="Texture2D" uid="uid://c2ur6vjvxjwjy" path="res://Sprites/Objects/Boxes/boxes_pieces/sewage_piecesbox/sewage_boxpieces5.png" id="7_qk6r7"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
-size = Vector2(121, 125)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_8s7be"]
 atlas = ExtResource("2_kgpns")
 region = Rect2(0, 0, 26, 22)
@@ -47,6 +44,9 @@ animations = [{
 "name": &"default",
 "speed": 5.0
 }]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(119, 125)
 
 [sub_resource type="Animation" id="Animation_1ic13"]
 length = 0.001
@@ -98,19 +98,32 @@ _data = {
 &"box_idle": SubResource("Animation_55ba1")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
+size = Vector2(143, 113)
+
 [node name="Box" type="CharacterBody2D" unique_id=1511016127]
+collision_layer = 1024
 collision_mask = 3
 script = ExtResource("1_kgpns")
 piece_textures = Array[Texture2D]([ExtResource("2_55ba1"), ExtResource("3_6ou7y"), ExtResource("4_xshvv"), ExtResource("5_jdo2k"), ExtResource("6_vkka6"), ExtResource("7_qk6r7")])
-
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=535061643]
-position = Vector2(0.5, 0.5)
-shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1936858976]
 scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_xrivr")
 frame = 1
 
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=535061643]
+position = Vector2(-2.5, 0.5)
+shape = SubResource("RectangleShape2D_xrivr")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1505138392]
 libraries/ = SubResource("AnimationLibrary_6ou7y")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=674928279]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1446485465]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_13qdw")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
