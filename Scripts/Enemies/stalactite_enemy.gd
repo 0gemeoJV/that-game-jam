@@ -7,6 +7,14 @@ extends CharacterBody2D
 # Cálculo automático da gravidade com base na altura e tempo
 @onready var fall_gravity: float = (2.0 * HEIGHT) / (FALL_TIME * FALL_TIME)
 
+#variável do tipo dictionary para pegar os rayCasts
+#Dictionary: Uma estrutura de dados embutida que contém pares chave-valor.
+@onready var rays: Dictionary = {
+	"up": $LookUp,
+	"right": $LookRight,
+	"left": $LookLeft
+}
+
 var fall: bool =  false
 
 func _physics_process(delta: float) -> void:
@@ -17,9 +25,34 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0
 	move_and_slide()
-	
+	look_direction()
 
 func _on_detect_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player") or body.is_in_group("Ball"):
 		fall = true
-	pass # Replace with function body.
+
+func look_direction():
+	#variável que recebe o nome da direção
+	var detected_dir = ""
+	
+	#percorre o dicionário de raycasts para verificar colisões
+	for  dir_name in rays.keys():
+		#variavel que recebe o raycast da direção atual
+		var ray: RayCast2D = rays[dir_name]
+		if ray.is_colliding():
+			#variável que recebe o collider do raycast
+			var collider := ray.get_collider()
+			if collider != null and collider.is_in_group("Player"):
+				detected_dir = dir_name
+				break # Pega a primeira direção encontrada e sai do loop
+	look_animations(detected_dir)
+
+func look_animations(dir: String):
+	match dir:
+		"up":
+			print("olhando pra cima")
+		"left":
+			print("olhando pra esquerda")
+		"right":
+			print("olhando pra direita")
+	pass

@@ -22,7 +22,7 @@ func animation():
 		state_machine.travel("4")
 	elif count_coins == 5:
 		state_machine.travel("5")
-	print(count_coins)
+	#print(count_coins)
 
 
 func _on_coins_coins(coins: int) -> void:

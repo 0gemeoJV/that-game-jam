@@ -16,7 +16,7 @@ func _ready() -> void:
 
 func play_sound(stream_player: AudioStreamPlayer2D) -> void:
 	stream_player.pitch_scale = randf_range(0.9, 1.1)
-	print('toquei')
+	#print('toquei')
 	stream_player.play()
 
 func _on_body_entered(body: Node2D) -> void:
