@@ -348,6 +348,9 @@ position = Vector2(6008, -3648)
 [node name="enemy_dash" parent="." unique_id=1194990532 groups=["enemies", "land_pursuer"] instance=ExtResource("22_763eg")]
 position = Vector2(2774, 202)
 
+[node name="enemy_dash2" parent="." unique_id=789343192 groups=["enemies", "land_pursuer"] instance=ExtResource("22_763eg")]
+position = Vector2(7225, -3687)
+
 [node name="stalactite_enemy" parent="." unique_id=1080996346 groups=["enemies"] instance=ExtResource("23_763eg")]
 position = Vector2(2806, 691)
 

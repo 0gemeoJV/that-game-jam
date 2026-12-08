@@ -83,6 +83,7 @@ func aplicar_movimento(delta: float) -> void:
 			# Move em alta velocidade na direção travada, ignorando novos inputs ou flips
 			velocity.x = dash_direction * dash_speed
 			if is_on_wall():
+				dash_recover()
 				# Interrompe o dash se bater na parede
 				print('Interrompe o dash e toca animação de recuperação')
 			if not is_on_floor():
