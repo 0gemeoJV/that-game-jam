@@ -12,7 +12,7 @@ extends CharacterBody2D
 @onready var rays: Dictionary = {
 	"up": $LookUp,
 	"right": $LookRight,
-	"left": $LookLeft
+	"left": $LookLeft,
 }
 
 @onready var animation_tree: AnimationTree = $AnimationTree
@@ -21,11 +21,13 @@ extends CharacterBody2D
 var fall: bool =  false
 
 func _physics_process(delta: float) -> void:
+	var on_floor := is_on_floor()
 	velocity.x = 0
 	if fall == true:
+		if not on_floor:
+			state_machine.travel("fall")
 		# Aplica a gravidade no eixo Y
 		velocity.y += fall_gravity * delta
-		state_machine.travel("fall")
 	else:
 		velocity.y = 0
 	move_and_slide()
@@ -52,7 +54,6 @@ func look_direction():
 			if collider != null and collider.is_in_group("Player"):
 				detected_dir = dir_name
 				break # Pega a primeira direção encontrada e sai do loop
-		
 	look_animations(detected_dir)
 
 func look_animations(dir: String):
@@ -63,6 +64,7 @@ func look_animations(dir: String):
 			state_machine.travel("look_left")
 		"right":
 			state_machine.travel("look_down")
+		
 	pass
 
 
