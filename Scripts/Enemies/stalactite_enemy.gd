@@ -15,6 +15,9 @@ extends CharacterBody2D
 	"left": $LookLeft
 }
 
+@onready var animation_tree: AnimationTree = $AnimationTree
+@onready var state_machine = animation_tree.get("parameters/playback")
+
 var fall: bool =  false
 
 func _physics_process(delta: float) -> void:
@@ -22,6 +25,7 @@ func _physics_process(delta: float) -> void:
 	if fall == true:
 		# Aplica a gravidade no eixo Y
 		velocity.y += fall_gravity * delta
+		state_machine.travel("fall")
 	else:
 		velocity.y = 0
 	move_and_slide()
@@ -30,6 +34,9 @@ func _physics_process(delta: float) -> void:
 func _on_detect_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player") or body.is_in_group("Ball"):
 		fall = true
+		
+	
+	
 
 func look_direction():
 	#variável que recebe o nome da direção
@@ -45,14 +52,21 @@ func look_direction():
 			if collider != null and collider.is_in_group("Player"):
 				detected_dir = dir_name
 				break # Pega a primeira direção encontrada e sai do loop
+		
 	look_animations(detected_dir)
 
 func look_animations(dir: String):
 	match dir:
 		"up":
-			print("olhando pra cima")
+			state_machine.travel("look_up")
 		"left":
-			print("olhando pra esquerda")
+			state_machine.travel("look_left")
 		"right":
-			print("olhando pra direita")
+			state_machine.travel("look_down")
 	pass
+
+
+func _on_detect_area_body_exited(body: Node2D) -> void:
+	if body.is_in_group("Player") or body.is_in_group("Ball"):
+		state_machine.travel("idle")
+	pass # Replace with function body.
