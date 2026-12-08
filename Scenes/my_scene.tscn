@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://cyxucryrvm4s6" path="res://Scenes/Objects/door_coins.tscn" id="20_2tju7"]
 [ext_resource type="PackedScene" uid="uid://bbvl1o2rnqo75" path="res://Scenes/Enemies/enemy_dash.tscn" id="22_763eg"]
 [ext_resource type="PackedScene" uid="uid://bxy3uj0cb1f71" path="res://Scenes/Objects/box.tscn" id="22_mdbp8"]
+[ext_resource type="PackedScene" uid="uid://b6xm8dmv05lbv" path="res://Scenes/Enemies/stalactite_enemy.tscn" id="23_763eg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_blol1"]
 texture = ExtResource("16_rc3n5")
@@ -346,6 +347,9 @@ position = Vector2(6008, -3648)
 
 [node name="enemy_dash" parent="." unique_id=1194990532 groups=["enemies", "land_pursuer"] instance=ExtResource("22_763eg")]
 position = Vector2(2774, 202)
+
+[node name="stalactite_enemy" parent="." unique_id=1080996346 groups=["enemies"] instance=ExtResource("23_763eg")]
+position = Vector2(2806, 691)
 
 [connection signal="life_charge" from="Life_Item" to="CharacterBody2D" method="_on_life_item_life_charge"]
 [connection signal="next_stage" from="Final_Goal" to="." method="_on_final_goal_next_stage"]

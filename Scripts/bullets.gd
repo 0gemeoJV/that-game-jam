@@ -111,7 +111,7 @@ func _physics_process(delta: float) -> void:
 		if global_position.y > water_surface_y:
 			# Empurra a bala para cima (quanto mais negativo, mais rápido ela sobe)
 			# Aplicamos uma força contrária à gravidade para ela flutuar
-			apply_central_force(Vector2(0, -100.0))
+			apply_central_force(Vector2(0, -80.0))
 		else:
 			# Se chegou no topo ou passou, zera a velocidade vertical e trava na posição da superfície
 			# Aproxima a bala da superfície em passos por frame para evitar um reposicionamento brusco.

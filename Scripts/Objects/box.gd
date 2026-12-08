@@ -17,6 +17,7 @@ const BOX_PIECES := preload("res://Scenes/Objects/box_pieces.tscn")
 
 # Cálculo automático da gravidade com base na altura e tempo
 @onready var fall_gravity: float = (2.0 * HEIGHT) / (FALL_TIME * FALL_TIME)
+
 @onready var anim: AnimationPlayer = $AnimationPlayer
 
 # Altura mínima de queda (em pixels) para a caixa quebrar
