@@ -4,21 +4,24 @@
 [ext_resource type="Script" uid="uid://cmqc4g3aap8hv" path="res://Scripts/Enemies/stalactite_enemy.gd" id="1_gn2nb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
-size = Vector2(117, 120.5)
+size = Vector2(103, 123)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
 size = Vector2(17, 541)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b1lj4"]
+size = Vector2(117, 100)
+
 [node name="stalactite_enemy" type="CharacterBody2D" unique_id=1080996346]
 collision_layer = 4
-collision_mask = 259
+collision_mask = 257
 script = ExtResource("1_gn2nb")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=102849872]
 texture = ExtResource("1_g8a2d")
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1984955867]
-position = Vector2(1, 3.25)
+position = Vector2(0.5, 1.5)
 shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="DetectArea" type="Area2D" parent="." unique_id=749540336]
@@ -28,5 +31,13 @@ collision_mask = 18
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectArea" unique_id=1295421058]
 position = Vector2(-1.5, 260.5)
 shape = SubResource("RectangleShape2D_13qdw")
+
+[node name="damage_area" type="Area2D" parent="." unique_id=28314392]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="damage_area" unique_id=2064086668]
+position = Vector2(0.5, 11)
+shape = SubResource("RectangleShape2D_b1lj4")
 
 [connection signal="body_entered" from="DetectArea" to="." method="_on_detect_area_body_entered"]

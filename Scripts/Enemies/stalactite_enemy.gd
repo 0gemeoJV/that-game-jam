@@ -17,6 +17,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0
 	move_and_slide()
+	
 
 func _on_detect_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player") or body.is_in_group("Ball"):
