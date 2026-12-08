@@ -5,7 +5,7 @@ const PUSH_SPEED := 300.0
 const BOX_PIECES := preload("res://Scenes/Objects/box_pieces.tscn")
 
 @export var impulse := 100
-@export var pieces: PackedStringArray
+@export var piece_textures: Array[Texture2D] = []
 @export var impulse_x_spread := 280.0
 @export var impulse_y_min := -420.0
 @export var impulse_y_max := -120.0
@@ -19,6 +19,7 @@ const BOX_PIECES := preload("res://Scenes/Objects/box_pieces.tscn")
 @onready var fall_gravity: float = (2.0 * HEIGHT) / (FALL_TIME * FALL_TIME)
 
 @onready var anim: AnimationPlayer = $AnimationPlayer
+@onready var collision: CollisionShape2D = $Collision
 
 # Altura mínima de queda (em pixels) para a caixa quebrar
 @export var min_break_height: float = 150.0
@@ -71,23 +72,28 @@ func break_sprite() -> void:
 		return
 	is_broken = true
 
-	for piece_path in pieces:
-		var piece_instance := BOX_PIECES.instantiate() as RigidBody2D
-		get_parent().add_child(piece_instance)
+	# Esconde e desativa colisão imediatamente antes de destruir
+	visible = false
+	collision.set_deferred("disabled", true)
 
+	for tex in piece_textures:
+		if tex == null:
+			continue
+
+		var piece_instance := BOX_PIECES.instantiate() as RigidBody2D
 		var tex_node := piece_instance.get_node_or_null("texture") as Sprite2D
 		if tex_node:
-			tex_node.texture = load(piece_path)
+			tex_node.texture = tex
 
-		# Nasce espalhado ao redor do centro da caixa
 		piece_instance.global_position = global_position + Vector2(
 			randf_range(-spawn_radius, spawn_radius),
 			randf_range(-spawn_radius, spawn_radius)
 		)
 
-		# Abre bem na horizontal e varia a altura do salto antes de cair
 		var launch_x := randf_range(-impulse_x_spread, impulse_x_spread)
 		var launch_y := randf_range(impulse_y_min, impulse_y_max)
 		piece_instance.apply_impulse(Vector2(launch_x, launch_y))
 
-	queue_free()
+		get_parent().call_deferred("add_child", piece_instance)
+
+	call_deferred("queue_free")

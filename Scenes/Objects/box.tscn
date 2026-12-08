@@ -1,7 +1,13 @@
 [gd_scene format=3 uid="uid://bxy3uj0cb1f71"]
 
 [ext_resource type="Script" uid="uid://cl1g1td5ppf6l" path="res://Scripts/Objects/box.gd" id="1_kgpns"]
+[ext_resource type="Texture2D" uid="uid://utlawy1uru2b" path="res://Sprites/Objects/Boxes/boxes_pieces/sewage_piecesbox/sewage_boxpieces.png" id="2_55ba1"]
 [ext_resource type="Texture2D" uid="uid://c2ebilrxvm2t0" path="res://Sprites/Objects/Boxes/box_sewage.png" id="2_kgpns"]
+[ext_resource type="Texture2D" uid="uid://xbcrumq1rnj2" path="res://Sprites/Objects/Boxes/boxes_pieces/sewage_piecesbox/sewage_boxpieces1.png" id="3_6ou7y"]
+[ext_resource type="Texture2D" uid="uid://cntp2laa86ap0" path="res://Sprites/Objects/Boxes/boxes_pieces/sewage_piecesbox/sewage_boxpieces2.png" id="4_xshvv"]
+[ext_resource type="Texture2D" uid="uid://rjo0wxyvceae" path="res://Sprites/Objects/Boxes/boxes_pieces/sewage_piecesbox/sewage_boxpieces3.png" id="5_jdo2k"]
+[ext_resource type="Texture2D" uid="uid://bvvr2n16og857" path="res://Sprites/Objects/Boxes/boxes_pieces/sewage_piecesbox/sewage_boxpieces4.png" id="6_vkka6"]
+[ext_resource type="Texture2D" uid="uid://c2ur6vjvxjwjy" path="res://Sprites/Objects/Boxes/boxes_pieces/sewage_piecesbox/sewage_boxpieces5.png" id="7_qk6r7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(121, 125)
@@ -95,7 +101,7 @@ _data = {
 [node name="Box" type="CharacterBody2D" unique_id=1511016127]
 collision_mask = 3
 script = ExtResource("1_kgpns")
-pieces = PackedStringArray("res://Sprites/Objects/Boxes/boxes_pieces/sewage_piecesbox/sewage_boxpieces1.png", "res://Sprites/Objects/Boxes/boxes_pieces/sewage_piecesbox/sewage_boxpieces2.png", "res://Sprites/Objects/Boxes/boxes_pieces/sewage_piecesbox/sewage_boxpieces3.png", "res://Sprites/Objects/Boxes/boxes_pieces/sewage_piecesbox/sewage_boxpieces4.png", "res://Sprites/Objects/Boxes/boxes_pieces/sewage_piecesbox/sewage_boxpieces5.png", "res://Sprites/Objects/Boxes/boxes_pieces/sewage_piecesbox/sewage_boxpieces.png")
+piece_textures = Array[Texture2D]([ExtResource("2_55ba1"), ExtResource("3_6ou7y"), ExtResource("4_xshvv"), ExtResource("5_jdo2k"), ExtResource("6_vkka6"), ExtResource("7_qk6r7")])
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=535061643]
 position = Vector2(0.5, 0.5)
