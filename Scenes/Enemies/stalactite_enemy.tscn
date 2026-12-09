@@ -131,10 +131,10 @@ tracks/0/path = NodePath("AnimatedSprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.0009999999),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [1]
+"values": [0, 0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -143,10 +143,10 @@ tracks/1/path = NodePath("AnimatedSprite2D:animation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.0009999999),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [&"look_left"]
+"values": [&"look_left", &"idle"]
 }
 
 [sub_resource type="Animation" id="Animation_37s8n"]
@@ -206,7 +206,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_vhqq4"]
 resource_name = "look_down"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -234,7 +234,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_km3bl"]
 resource_name = "look_left"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -262,7 +262,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_axhlp"]
 resource_name = "look_right"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -290,7 +290,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_ugjnq"]
 resource_name = "look_up"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -318,7 +318,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_lj0vk"]
 resource_name = "shaking"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -524,9 +524,9 @@ position = Vector2(0.5, 11)
 shape = SubResource("RectangleShape2D_b1lj4")
 
 [node name="LookUp" type="RayCast2D" parent="." unique_id=1229194623]
-position = Vector2(0, -52)
-scale = Vector2(90, 1)
-target_position = Vector2(0, -173)
+position = Vector2(-110, -78)
+rotation = 1.5707964
+target_position = Vector2(0.9999924, -177)
 collision_mask = 2
 
 [node name="LookRight" type="RayCast2D" parent="." unique_id=1974729094]
@@ -540,10 +540,10 @@ target_position = Vector2(-243, 0)
 collision_mask = 2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=273106038]
-scale = Vector2(6, 6)
+position = Vector2(-1, -4)
+scale = Vector2(6, 5.3500004)
 sprite_frames = SubResource("SpriteFrames_xrivr")
 animation = &"look_left"
-frame = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1699171120]
 libraries/ = SubResource("AnimationLibrary_vhqq4")

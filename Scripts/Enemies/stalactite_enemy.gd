@@ -48,12 +48,13 @@ func look_direction():
 	for  dir_name in rays.keys():
 		#variavel que recebe o raycast da direção atual
 		var ray: RayCast2D = rays[dir_name]
-		if ray.is_colliding():
+		if ray.is_colliding() :
 			#variável que recebe o collider do raycast
 			var collider := ray.get_collider()
 			if collider != null and collider.is_in_group("Player"):
 				detected_dir = dir_name
 				break # Pega a primeira direção encontrada e sai do loop
+		
 	look_animations(detected_dir)
 
 func look_animations(dir: String):
@@ -64,7 +65,9 @@ func look_animations(dir: String):
 			state_machine.travel("look_left")
 		"right":
 			state_machine.travel("look_down")
-		
+		"":
+			state_machine.travel("idle")
+			
 	pass
 
 
