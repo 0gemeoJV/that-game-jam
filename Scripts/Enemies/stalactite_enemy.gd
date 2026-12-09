@@ -27,11 +27,13 @@ func _physics_process(delta: float) -> void:
 		if not on_floor:
 			state_machine.travel("fall")
 		# Aplica a gravidade no eixo Y
+		else:
+			velocity.y = 0
+			look_direction()
 		velocity.y += fall_gravity * delta
 	else:
 		velocity.y = 0
 	move_and_slide()
-	look_direction()
 
 func _on_detect_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player") or body.is_in_group("Ball"):
@@ -64,7 +66,7 @@ func look_animations(dir: String):
 		"left":
 			state_machine.travel("look_left")
 		"right":
-			state_machine.travel("look_down")
+			state_machine.travel("look_right")
 		"":
 			state_machine.travel("idle")
 			

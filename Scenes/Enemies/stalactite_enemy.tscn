@@ -438,9 +438,6 @@ nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_2pe70")
 nodes/TimeScale/position = Vector2(224, 64)
 node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gn2nb"]
-advance_mode = 2
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_m7fid"]
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_uaqm0"]
@@ -479,6 +476,11 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8w4sm"]
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_w1rjp"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gn2nb"]
+advance_mode = 2
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_xrivr"]
 states/Start/position = Vector2(112, 100.159996)
 states/fall/node = SubResource("AnimationNodeBlendTree_pgn2v")
@@ -495,8 +497,8 @@ states/look_up/node = SubResource("AnimationNodeBlendTree_w1rjp")
 states/look_up/position = Vector2(606.32, 434.70236)
 states/shaking/node = SubResource("AnimationNodeBlendTree_m7fid")
 states/shaking/position = Vector2(599.60004, 99.9232)
-transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_gn2nb"), "idle", "look_down", SubResource("AnimationNodeStateMachineTransition_m7fid"), "look_down", "shaking", SubResource("AnimationNodeStateMachineTransition_uaqm0"), "shaking", "fall", SubResource("AnimationNodeStateMachineTransition_eyp3x"), "fall", "idle", SubResource("AnimationNodeStateMachineTransition_pgn2v"), "fall", "look_left", SubResource("AnimationNodeStateMachineTransition_pdwc1"), "look_left", "look_right", SubResource("AnimationNodeStateMachineTransition_37s8n"), "look_right", "look_left", SubResource("AnimationNodeStateMachineTransition_y1b4w"), "look_right", "look_up", SubResource("AnimationNodeStateMachineTransition_km3bl"), "look_up", "look_right", SubResource("AnimationNodeStateMachineTransition_axhlp"), "look_up", "look_left", SubResource("AnimationNodeStateMachineTransition_ugjnq"), "look_left", "look_up", SubResource("AnimationNodeStateMachineTransition_lj0vk"), "look_left", "idle", SubResource("AnimationNodeStateMachineTransition_wvyma"), "idle", "look_left", SubResource("AnimationNodeStateMachineTransition_2kwlu"), "look_up", "idle", SubResource("AnimationNodeStateMachineTransition_1q5qr"), "idle", "look_up", SubResource("AnimationNodeStateMachineTransition_8nmhq"), "look_right", "idle", SubResource("AnimationNodeStateMachineTransition_i8o3v"), "idle", "look_right", SubResource("AnimationNodeStateMachineTransition_8w4sm")]
-graph_offset = Vector2(0, 141.15207)
+transitions = ["idle", "look_down", SubResource("AnimationNodeStateMachineTransition_m7fid"), "look_down", "shaking", SubResource("AnimationNodeStateMachineTransition_uaqm0"), "shaking", "fall", SubResource("AnimationNodeStateMachineTransition_eyp3x"), "fall", "idle", SubResource("AnimationNodeStateMachineTransition_pgn2v"), "fall", "look_left", SubResource("AnimationNodeStateMachineTransition_pdwc1"), "look_left", "look_right", SubResource("AnimationNodeStateMachineTransition_37s8n"), "look_right", "look_left", SubResource("AnimationNodeStateMachineTransition_y1b4w"), "look_right", "look_up", SubResource("AnimationNodeStateMachineTransition_km3bl"), "look_up", "look_right", SubResource("AnimationNodeStateMachineTransition_axhlp"), "look_up", "look_left", SubResource("AnimationNodeStateMachineTransition_ugjnq"), "look_left", "look_up", SubResource("AnimationNodeStateMachineTransition_lj0vk"), "look_left", "idle", SubResource("AnimationNodeStateMachineTransition_wvyma"), "idle", "look_left", SubResource("AnimationNodeStateMachineTransition_2kwlu"), "look_up", "idle", SubResource("AnimationNodeStateMachineTransition_1q5qr"), "idle", "look_up", SubResource("AnimationNodeStateMachineTransition_8nmhq"), "look_right", "idle", SubResource("AnimationNodeStateMachineTransition_i8o3v"), "idle", "look_right", SubResource("AnimationNodeStateMachineTransition_8w4sm"), "idle", "fall", SubResource("AnimationNodeStateMachineTransition_w1rjp"), "Start", "idle", SubResource("AnimationNodeStateMachineTransition_gn2nb")]
+graph_offset = Vector2(0, 23.899124)
 
 [node name="stalactite_enemy" type="CharacterBody2D" unique_id=1080996346]
 collision_layer = 4
@@ -531,12 +533,12 @@ collision_mask = 2
 
 [node name="LookRight" type="RayCast2D" parent="." unique_id=1974729094]
 position = Vector2(0, -2)
-target_position = Vector2(280, 1)
+target_position = Vector2(433, 0)
 collision_mask = 2
 
 [node name="LookLeft" type="RayCast2D" parent="." unique_id=933722999]
 position = Vector2(0, -2)
-target_position = Vector2(-243, 0)
+target_position = Vector2(-433, 0)
 collision_mask = 2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=273106038]
