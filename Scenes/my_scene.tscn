@@ -343,7 +343,7 @@ position = Vector2(1318, 468)
 position = Vector2(934, 701)
 
 [node name="Box" parent="." unique_id=1511016127 instance=ExtResource("22_mdbp8")]
-position = Vector2(6008, -3648)
+position = Vector2(7118, -3621)
 
 [node name="enemy_dash" parent="." unique_id=1194990532 groups=["enemies", "land_pursuer"] instance=ExtResource("22_763eg")]
 position = Vector2(2774, 202)

@@ -202,3 +202,7 @@ func escolher_proximo_alvo():
 		current_target = null
 		#state_machine.travel("idle")
 		#print("Nenhum alvo restante na área. Voltando ao estado inicial.")
+
+#função que avisa quando que ele pode dar dano na caixa ou em outro alvo.
+func damage() -> bool:
+	return current_dash_state == DashState.DASHING

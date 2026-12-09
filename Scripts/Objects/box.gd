@@ -100,9 +100,10 @@ func break_sprite() -> void:
 
 #Área de dano
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	#adicionar grupo para inimigos quebram caixas depois
-	if body.is_in_group('enemies'):
-		break_sprite()
+	if body.is_in_group('enemies') and body.has_method("damage"):
+		#print('colidiu mas nao quebrou')
+		if body.damage():
+			break_sprite()
 		#print('FAHHH')
 	
 	pass # Replace with function body.
