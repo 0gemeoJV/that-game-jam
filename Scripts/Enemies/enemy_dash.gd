@@ -5,6 +5,7 @@ extends CharacterBody2D
 enum DashState { NORMAL, ANTICIPATION, DASHING, RECOVERY }
 var current_dash_state: DashState = DashState.NORMAL
 @export var dash_speed: float = 700.0
+@export var recovery_deceleration: float = 1600.0 # Ajuste esse valor para controlar o peso da freada
 var dash_direction: float = 1.0
 #--------------------------------#
 const ACCELERATION = 300.0#Cuida da aceleração do personagem
@@ -85,15 +86,13 @@ func aplicar_movimento(delta: float) -> void:
 			if is_on_wall():
 				dash_recover()
 				# Interrompe o dash se bater na parede
-				print('Interrompe o dash e toca animação de recuperação')
+				#print('Interrompe o dash e toca animação de recuperação')
 			if not is_on_floor():
 				velocity += get_gravity() * delta
 			#move_and_slide()
 			
 		DashState.RECOVERY:
-			velocity.x = move_toward(velocity.x, 0, ACCELERATION * delta)
-			#move_and_slide()
-			# Aguarda animação de pós-dash acabar para voltar ao NORMAL
+			velocity.x = move_toward(velocity.x, 0, recovery_deceleration * delta)
 
 func walking(delta:float):
 # Acumula o tempo delta
@@ -158,7 +157,7 @@ func dash():
 
 func dash_recover():
 	current_dash_state = DashState.RECOVERY
-	# Toca animação de pós-dash / cansaço
+	# Toca animação de pós-dash 
 	state_machine.travel("braking")
 	
 	# Timer da recuperação

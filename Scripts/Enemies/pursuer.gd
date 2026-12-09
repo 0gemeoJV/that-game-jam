@@ -141,3 +141,9 @@ func _on_vision_area_body_exited(body: Node2D) -> void:
 		if body == current_target:
 			#print("O alvo atual saiu da área! Escolhendo quem sobrou...")
 			escolher_proximo_alvo()
+
+func _on_area_damage_body_entered(body: Node2D) -> void:
+	if body.is_in_group('enemies') and body.has_method("damage"):
+		if body.damage():
+			print('animação explodir')
+	pass # Replace with function body.

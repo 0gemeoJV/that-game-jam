@@ -114,8 +114,8 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cvnsp"]
-radius = 42.0
-height = 150.0
+radius = 36.0
+height = 142.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
 size = Vector2(1133.125, 411)
@@ -305,6 +305,10 @@ states/walk_yellow/node = SubResource("AnimationNodeBlendTree_yv11y")
 states/walk_yellow/position = Vector2(388.27203, 188.79999)
 transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_oddyi"), "idle", "walk_red", SubResource("AnimationNodeStateMachineTransition_1mlkv"), "walk_red", "idle", SubResource("AnimationNodeStateMachineTransition_dl8bn"), "idle", "walk_yellow", SubResource("AnimationNodeStateMachineTransition_gw201"), "walk_yellow", "idle", SubResource("AnimationNodeStateMachineTransition_hjkmw"), "walk_yellow", "walk_red", SubResource("AnimationNodeStateMachineTransition_5lefr"), "walk_red", "walk_yellow", SubResource("AnimationNodeStateMachineTransition_i1vpr")]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_13qdw"]
+radius = 52.0
+height = 160.0
+
 [node name="pursuer" type="CharacterBody2D" unique_id=2031184125 groups=["enemies", "land_pursuer"]]
 collision_layer = 4
 collision_mask = 259
@@ -345,5 +349,14 @@ parameters/walk_yellow/TimeScale/scale = 2.0
 stream = ExtResource("3_wyt7f")
 volume_db = -8.0
 
+[node name="AreaDamage" type="Area2D" parent="." unique_id=1925977794]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionDamage" type="CollisionShape2D" parent="AreaDamage" unique_id=116276337]
+position = Vector2(6, 8)
+shape = SubResource("CapsuleShape2D_13qdw")
+
 [connection signal="body_entered" from="VisionArea" to="." method="_on_vision_area_body_entered"]
 [connection signal="body_exited" from="VisionArea" to="." method="_on_vision_area_body_exited"]
+[connection signal="body_entered" from="AreaDamage" to="." method="_on_area_damage_body_entered"]
