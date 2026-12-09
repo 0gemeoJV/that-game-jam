@@ -28,6 +28,9 @@ var was_on_floor: bool = false
 var highest_y_position: float = 0.0
 var is_broken: bool = false
 
+#recebe o corpo do inimigo
+var enemy_body: Node2D = null
+
 func _ready() -> void:
 	highest_y_position = global_position.y
 	was_on_floor = is_on_floor()
@@ -42,6 +45,7 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	detecting_fall()
+	damage_enemy_check()
 
 	# Reseta o empurrão após o movimento do frame
 	velocity.x = 0.0
@@ -99,11 +103,16 @@ func break_sprite() -> void:
 	call_deferred("queue_free")
 
 #Área de dano
-func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.is_in_group('enemies') and body.has_method("damage"):
-		#print('colidiu mas nao quebrou')
-		if body.damage():
-			break_sprite()
-		#print('FAHHH')
-	
-	pass # Replace with function body.
+#func _on_area_2d_body_entered(body: Node2D) -> void:
+#	if body.is_in_group('enemies') and body.has_method("damage"):
+#		#print('colidiu mas nao quebrou')
+#		if body.damage():
+#			break_sprite()
+#		#print('FAHHH')
+
+func damage_enemy_check():
+	for body in $Area2D.get_overlapping_bodies():
+		if body.is_in_group("enemies") and body.has_method("damage"):
+			if body.damage():
+				break_sprite()
+				return
