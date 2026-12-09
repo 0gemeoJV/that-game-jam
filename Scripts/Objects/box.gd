@@ -102,14 +102,7 @@ func break_sprite() -> void:
 
 	call_deferred("queue_free")
 
-#Área de dano
-#func _on_area_2d_body_entered(body: Node2D) -> void:
-#	if body.is_in_group('enemies') and body.has_method("damage"):
-#		#print('colidiu mas nao quebrou')
-#		if body.damage():
-#			break_sprite()
-#		#print('FAHHH')
-
+#função para checar se o inimigo deu dano
 func damage_enemy_check():
 	for body in $Area2D.get_overlapping_bodies():
 		if body.is_in_group("enemies") and body.has_method("damage"):

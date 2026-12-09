@@ -359,4 +359,3 @@ shape = SubResource("CapsuleShape2D_13qdw")
 
 [connection signal="body_entered" from="VisionArea" to="." method="_on_vision_area_body_entered"]
 [connection signal="body_exited" from="VisionArea" to="." method="_on_vision_area_body_exited"]
-[connection signal="body_entered" from="AreaDamage" to="." method="_on_area_damage_body_entered"]

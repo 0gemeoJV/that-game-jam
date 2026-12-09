@@ -24,6 +24,7 @@ func _ready() -> void:
 	initial_global_position = global_position
 
 func _physics_process(delta: float) -> void:
+	damage_enemy_check()
 	if GameManager.is_player_dead:
 		return
 	
@@ -142,8 +143,10 @@ func _on_vision_area_body_exited(body: Node2D) -> void:
 			#print("O alvo atual saiu da área! Escolhendo quem sobrou...")
 			escolher_proximo_alvo()
 
-func _on_area_damage_body_entered(body: Node2D) -> void:
-	if body.is_in_group('enemies') and body.has_method("damage"):
-		if body.damage():
-			print('animação explodir')
-	pass # Replace with function body.
+#função para checar se o inimigo deu dano
+func damage_enemy_check():
+	for body in $AreaDamage.get_overlapping_bodies():
+		if body.is_in_group("enemies") and body.has_method("damage"):
+			if body.damage():
+				print('animação explodir')
+				return
