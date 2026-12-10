@@ -38,6 +38,8 @@ var walk_direction: float = 1.0       # 1 para direita, -1 para esquerda
 #variáveis para controlar e decidir o foco do enemy_dash
 var focus_target: Node2D = null
 
+#pega a colisao do enemy_dash
+@onready var body_collision: CollisionShape2D = $CollisionShape2D
 
 func _physics_process(delta: float) -> void:
 	velocity.y += fall_gravity * delta
@@ -94,6 +96,23 @@ func aplicar_movimento(delta: float) -> void:
 		DashState.RECOVERY:
 			velocity.x = move_toward(velocity.x, 0, recovery_deceleration * delta)
 
+
+
+func synchronize_direction(direction: float) -> void:
+	if direction == 0:
+		return
+
+	var look_left := direction < 0
+	animated_sprite.flip_h = look_left
+	
+	#deslocamento
+	var displacement_x := absf(body_collision.position.x)
+	
+	if look_left:
+		body_collision.position.x = -displacement_x
+	else:
+		body_collision.position.x = displacement_x
+
 func walking(delta:float):
 # Acumula o tempo delta
 	
@@ -116,7 +135,7 @@ func walking(delta:float):
 		if get_wall_normal().x != walk_direction:
 			walk_direction *= -1.0
 			walk_timer = 0.0
-	
+	synchronize_direction(walk_direction)
 
 func _on_area_dash_body_entered(body: Node2D) -> void:
 	if current_dash_state == DashState.NORMAL and (body.is_in_group("Player") or body.is_in_group("Ball")):

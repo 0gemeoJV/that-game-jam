@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c1xq3iabldwak" path="res://Sprites/Enemies/Dashbot.png" id="2_s8c38"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
-size = Vector2(74, 84.75)
+size = Vector2(86, 84.75)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cmax0"]
 atlas = ExtResource("2_s8c38")
@@ -447,7 +447,7 @@ collision_mask = 3
 script = ExtResource("1_s8c38")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=255738842]
-position = Vector2(0, 4.625)
+position = Vector2(6, 4.625)
 shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1680296380]
