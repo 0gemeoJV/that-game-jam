@@ -25,22 +25,23 @@ func _ready() -> void:
 	initial_global_position = global_position
 
 func _physics_process(delta: float) -> void:
-	damage_enemy_check()
-	if GameManager.is_player_dead:
-		return
+	if is_exploding == false:
+		damage_enemy_check()
+		if GameManager.is_player_dead:
+			return
 	
-	# Limpa da lista objetos que foram destruídos
-	targets_in_vision = targets_in_vision.filter(func(t): return is_instance_valid(t))
+		# Limpa da lista objetos que foram destruídos
+		targets_in_vision = targets_in_vision.filter(func(t): return is_instance_valid(t))
 	
-	# VERIFICAÇÃO DE VALIDADE DO ALVO ATUAL:
-	if current_target != null:
-		if not is_instance_valid(current_target):
-			#print("--- A BOLA FOI DESTRUÍDA! ---")
-			# Remove o alvo inválido da lista se ainda estiver lá
-			targets_in_vision.erase(current_target)
-			# Escolhe o próximo da lista que sobrou
-			escolher_proximo_alvo()
-	aplicar_movimento(delta)
+		# VERIFICAÇÃO DE VALIDADE DO ALVO ATUAL:
+		if current_target != null:
+			if not is_instance_valid(current_target):
+				#print("--- A BOLA FOI DESTRUÍDA! ---")
+				# Remove o alvo inválido da lista se ainda estiver lá
+				targets_in_vision.erase(current_target)
+				# Escolhe o próximo da lista que sobrou
+				escolher_proximo_alvo()
+		aplicar_movimento(delta)
 
 func reset_to_initial_state() -> void:
 	global_position = initial_global_position
