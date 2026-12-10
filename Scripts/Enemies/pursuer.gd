@@ -5,6 +5,7 @@ var SPEED = 250.0
 const ACCELERATION = 600.0
 
 var is_chasing: bool = false
+var is_exploding = false
 var current_target: Node2D = null
 var player_ref: Node2D = null
 var initial_global_position: Vector2
@@ -58,19 +59,20 @@ func refresh_targets_after_respawn() -> void:
 # Criamos esta função virtual no base para o inimigo terrestre usar
 func aplicar_movimento(delta: float) -> void:
 	# Adiciona gravidade se não estiver no chão	
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-	var target_velocity_x = 0.0
+	if is_exploding == false:
+		if not is_on_floor():
+			velocity += get_gravity() * delta
+		var target_velocity_x = 0.0
 	
-	if is_chasing and current_target != null:
-		var direction = sign(current_target.global_position.x - global_position.x)
-		target_velocity_x = direction * SPEED
+		if is_chasing and current_target != null:
+			var direction = sign(current_target.global_position.x - global_position.x)
+			target_velocity_x = direction * SPEED
 		
-		if direction != 0:
-			animated_sprite.flip_h = direction < 0
+			if direction != 0:
+				animated_sprite.flip_h = direction < 0
 	#Derrapagem
-	velocity.x = move_toward(velocity.x, target_velocity_x, ACCELERATION * delta)
-	move_and_slide()
+		velocity.x = move_toward(velocity.x, target_velocity_x, ACCELERATION * delta)
+		move_and_slide()
 
 func play_sound(stream_player: AudioStreamPlayer2D) -> void:
 	# Aplica uma leve variação aleatória de pitch antes de tocar
@@ -148,5 +150,11 @@ func damage_enemy_check():
 	for body in $AreaDamage.get_overlapping_bodies():
 		if body.is_in_group("enemies") and body.has_method("damage"):
 			if body.damage():
-				print('animação explodir')
+				is_exploding = true
+				state_machine.travel("explosion")
 				return
+
+func delete():
+	queue_free()
+	 
+	

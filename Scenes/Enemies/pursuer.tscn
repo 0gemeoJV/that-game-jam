@@ -2,7 +2,32 @@
 
 [ext_resource type="Script" uid="uid://bs2gd7kss15jv" path="res://Scripts/Enemies/pursuer.gd" id="1_4rvhr"]
 [ext_resource type="Texture2D" uid="uid://biw18pn27u03j" path="res://Sprites/Enemies/pursuer26x26.png" id="2_4rvhr"]
+[ext_resource type="Texture2D" uid="uid://b16usreelkh3k" path="res://Sprites/Effects/explosion.png" id="2_rtylk"]
 [ext_resource type="AudioStream" uid="uid://bvsa6hcqgkdg" path="res://SoundEffects/mixkit-sci-fi-positive-notification-266.wav" id="3_wyt7f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dl8bn"]
+atlas = ExtResource("2_rtylk")
+region = Rect2(0, 0, 27, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gw201"]
+atlas = ExtResource("2_rtylk")
+region = Rect2(27, 0, 27, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hjkmw"]
+atlas = ExtResource("2_rtylk")
+region = Rect2(54, 0, 27, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5lefr"]
+atlas = ExtResource("2_rtylk")
+region = Rect2(81, 0, 27, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1vpr"]
+atlas = ExtResource("2_rtylk")
+region = Rect2(108, 0, 27, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e5m88"]
+atlas = ExtResource("2_rtylk")
+region = Rect2(135, 0, 27, 25)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wyt7f"]
 atlas = ExtResource("2_4rvhr")
@@ -58,6 +83,29 @@ region = Rect2(78, 52, 26, 26)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dl8bn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gw201")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hjkmw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5lefr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1vpr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e5m88")
+}],
+"loop": 1,
+"name": &"explosion",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wyt7f")
@@ -145,6 +193,48 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_x0qw3"]
+resource_name = "explosion"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"explosion"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 0.99999994),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"delete"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_dl8bn"]
@@ -236,10 +326,24 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_gw201"]
 _data = {
 &"RESET": SubResource("Animation_4rvhr"),
+&"explosion": SubResource("Animation_x0qw3"),
 &"idle": SubResource("Animation_dl8bn"),
 &"walk_red": SubResource("Animation_wyt7f"),
 &"walk_yellow": SubResource("Animation_rtylk")
 }
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xj5vb"]
+animation = &"explosion"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_q21rj"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_5dlst"]
+nodes/output/position = Vector2(416, 144)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_xj5vb")
+nodes/Animation/position = Vector2(48, 96)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_q21rj")
+nodes/TimeScale/position = Vector2(240, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tqqio"]
 animation = &"idle"
@@ -295,15 +399,24 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i1vpr"]
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xcawd"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_622s6"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_76fia"]
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_xrivr"]
 states/Start/position = Vector2(84, 99.840004)
+states/explosion/node = SubResource("AnimationNodeBlendTree_5dlst")
+states/explosion/position = Vector2(540.4, 101.312004)
 states/idle/node = SubResource("AnimationNodeBlendTree_qvs76")
 states/idle/position = Vector2(208.40001, 100.32)
 states/walk_red/node = SubResource("AnimationNodeBlendTree_ihq0q")
-states/walk_red/position = Vector2(389.2, 56)
+states/walk_red/position = Vector2(388.93762, 13.599998)
 states/walk_yellow/node = SubResource("AnimationNodeBlendTree_yv11y")
-states/walk_yellow/position = Vector2(388.27203, 188.79999)
-transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_oddyi"), "idle", "walk_red", SubResource("AnimationNodeStateMachineTransition_1mlkv"), "walk_red", "idle", SubResource("AnimationNodeStateMachineTransition_dl8bn"), "idle", "walk_yellow", SubResource("AnimationNodeStateMachineTransition_gw201"), "walk_yellow", "idle", SubResource("AnimationNodeStateMachineTransition_hjkmw"), "walk_yellow", "walk_red", SubResource("AnimationNodeStateMachineTransition_5lefr"), "walk_red", "walk_yellow", SubResource("AnimationNodeStateMachineTransition_i1vpr")]
+states/walk_yellow/position = Vector2(388.6445, 213.59999)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_oddyi"), "idle", "walk_red", SubResource("AnimationNodeStateMachineTransition_1mlkv"), "walk_red", "idle", SubResource("AnimationNodeStateMachineTransition_dl8bn"), "idle", "walk_yellow", SubResource("AnimationNodeStateMachineTransition_gw201"), "walk_yellow", "idle", SubResource("AnimationNodeStateMachineTransition_hjkmw"), "walk_yellow", "walk_red", SubResource("AnimationNodeStateMachineTransition_5lefr"), "walk_red", "walk_yellow", SubResource("AnimationNodeStateMachineTransition_i1vpr"), "walk_red", "explosion", SubResource("AnimationNodeStateMachineTransition_xcawd"), "idle", "explosion", SubResource("AnimationNodeStateMachineTransition_622s6"), "walk_yellow", "explosion", SubResource("AnimationNodeStateMachineTransition_76fia")]
+graph_offset = Vector2(0, -11.870124)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_13qdw"]
 radius = 52.0
@@ -339,6 +452,7 @@ libraries/ = SubResource("AnimationLibrary_gw201")
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1513149632]
 tree_root = SubResource("AnimationNodeStateMachine_xrivr")
 anim_player = NodePath("../AnimationPlayer")
+parameters/explosion/TimeScale/scale = 2.0
 parameters/idle/TimeScale/scale = 2.0
 parameters/walk_red/TimeScale/scale = 2.0
 parameters/walk_yellow/TimeScale/scale = 2.0
