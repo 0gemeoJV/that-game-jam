@@ -1009,7 +1009,7 @@ transitions = ["idle", "run", SubResource("AnimationNodeStateMachineTransition_f
 graph_offset = Vector2(39.517574, -143.0769)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
-size = Vector2(59, 74.5)
+size = Vector2(53, 74.5)
 
 [sub_resource type="Gradient" id="Gradient_vgqql"]
 offsets = PackedFloat32Array(0.15625, 0.17067307, 0.31009614, 0.32451922, 0.46394232, 0.56009614, 0.78125, 0.81490386, 0.8629808)
@@ -1063,7 +1063,7 @@ collision_layer = 0
 collision_mask = 268
 
 [node name="HurtCollision" type="CollisionShape2D" parent="hurtbox" unique_id=1389180144]
-position = Vector2(1.5, 0.75)
+position = Vector2(2.5, 0.75)
 shape = SubResource("RectangleShape2D_13qdw")
 
 [node name="remote" type="RemoteTransform2D" parent="." unique_id=53512148]

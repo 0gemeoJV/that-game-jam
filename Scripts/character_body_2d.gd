@@ -205,13 +205,11 @@ func _physics_process(delta: float) -> void:
 	if input_axis != 0:
 		direction = int(sign(input_axis))
 		velocity.x = input_axis * SPEED
-		animated_sprite.flip_h = direction > 0
-		marker.position.x = marker_position_x * direction
-		collision_shape.position.x = collision_position_x * direction
-		hurtbox.position.x = hurtbox_position_x * direction
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-
+	
+	synchronize_direction(direction)
+	
 	# 4. Controle da AnimationTree
 	if state_machine != null:
 		var current_node = state_machine.get_current_node()
@@ -268,6 +266,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	push_box()
 	_update_marker_for_wall()
+	
 
  # Replace with function body.
 
@@ -440,3 +439,22 @@ func play_shutdown_animation(duration: float) -> void:
 	animation_player.play("desligando")
 	await animation_player.animation_finished
 	animation_player.speed_scale = previous_speed_scale
+
+func synchronize_direction(dir: float) -> void:
+	if dir == 0:
+		return
+
+	var look_left := dir < 0
+	var sign_mult := -1.0 if look_left else 1.0
+
+	if animated_sprite:
+		animated_sprite.flip_h = not look_left
+
+	if collision_shape:
+		collision_shape.position.x = absf(collision_shape.position.x) * sign_mult
+
+	if hurtbox:
+		hurtbox.position.x = absf(hurtbox.position.x) * sign_mult
+
+	if marker:
+		marker.position.x = absf(marker_position_x) * sign_mult
