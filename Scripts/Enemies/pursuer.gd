@@ -47,6 +47,7 @@ func reset_to_initial_state() -> void:
 	global_position = initial_global_position
 	velocity = Vector2.ZERO
 	is_chasing = false
+	is_exploding = false
 	current_target = null
 	player_ref = null
 	targets_in_vision.clear()
@@ -114,7 +115,7 @@ func escolher_proximo_alvo() -> void:
 
 # Conecte o sinal "body_entered" da VisionArea aqui
 func _on_vision_area_body_entered(body: Node2D) -> void:
-	if GameManager.is_player_dead:
+	if GameManager.is_player_dead or is_exploding:
 		return
 
 	if (body.is_in_group("Player") or body.has_method("inside_water")) and not body in targets_in_vision:
@@ -137,6 +138,8 @@ func _on_vision_area_body_entered(body: Node2D) -> void:
 
 # Conecte o sinal "body_exited" da VisionArea aqui
 func _on_vision_area_body_exited(body: Node2D) -> void:
+	if is_exploding:
+		return
 	if body in targets_in_vision:
 		targets_in_vision.erase(body)
 		#print("<- SAIU DA ÁREA: ", body, " | Lista atual: ", targets_in_vision)
