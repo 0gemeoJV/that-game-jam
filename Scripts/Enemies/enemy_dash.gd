@@ -81,7 +81,7 @@ func aplicar_movimento(delta: float) -> void:
 			var target_inside = checking() #variável para checar se há alguém dentro
 			if target_inside != null:
 				dash_direction = sign(target_inside.global_position.x - global_position.x)
-		
+				synchronize_direction(dash_direction)
 		DashState.DASHING:
 			# Move em alta velocidade na direção travada, ignorando novos inputs ou flips
 			velocity.x = dash_direction * dash_speed
@@ -148,8 +148,10 @@ func dash_anticipation(target: Node2D):
 	current_dash_state = DashState.ANTICIPATION
 #	is_walking = false # Pausa a caminhada normal durante o dash
 	dash_direction = sign(target.global_position.x - global_position.x)
+	
 	if dash_direction != 0:
 		animated_sprite.flip_h = dash_direction < 0
+	
 	state_machine.travel("charging")
 	# Toca animação de antecipação 
 	#state_machine.travel("dash_anticipation") # Substitua pelo nome real da sua animação
