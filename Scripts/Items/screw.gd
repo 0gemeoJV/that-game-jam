@@ -1,11 +1,14 @@
 extends RigidBody2D
 
 @export var value: int = 1
-@export var pop_force_x: float = 90.0
-@export var pop_force_y: float = -180.0
+@export var pop_force_x: float = 600.0
+@export var pop_force_y: float = -400.0
+
+@onready var animatedSprite: AnimatedSprite2D = $AnimatedSprite2D
 
 func _ready() -> void:
 	apply_pop_impulse()
+	animatedSprite.play("default")
 	pass
 	
 func apply_pop_impulse() -> void:

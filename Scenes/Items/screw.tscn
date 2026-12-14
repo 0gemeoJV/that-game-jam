@@ -1,17 +1,88 @@
 [gd_scene format=3 uid="uid://db7ggtv1s0cti"]
 
-[ext_resource type="Texture2D" uid="uid://ji3t04yclj3h" path="res://icon.svg" id="1_b3d6q"]
 [ext_resource type="Script" uid="uid://bta3bjpp2u2n3" path="res://Scripts/Items/screw.gd" id="1_ekfxp"]
+[ext_resource type="Texture2D" uid="uid://b2nyqq8vpnblq" path="res://Sprites/Items/screw.png" id="2_ekfxp"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_njqwk"]
 friction = 0.7
 bounce = 0.4
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jt4a"]
+atlas = ExtResource("2_ekfxp")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g18r7"]
+atlas = ExtResource("2_ekfxp")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x7rq5"]
+atlas = ExtResource("2_ekfxp")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6dtg"]
+atlas = ExtResource("2_ekfxp")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0ken"]
+atlas = ExtResource("2_ekfxp")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2wwcp"]
+atlas = ExtResource("2_ekfxp")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgars"]
+atlas = ExtResource("2_ekfxp")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ky3rw"]
+atlas = ExtResource("2_ekfxp")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgfgv"]
+atlas = ExtResource("2_ekfxp")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_4jt4a")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_g18r7")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_x7rq5")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_o6dtg")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_v0ken")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_2wwcp")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_rgars")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_ky3rw")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_rgfgv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
-size = Vector2(122, 121)
+size = Vector2(57, 85)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_13qdw"]
-radius = 82.05486
+radius = 52.03845
 
 [node name="Screw" type="RigidBody2D" unique_id=683578776]
 collision_layer = 128
@@ -19,11 +90,13 @@ physics_material_override = SubResource("PhysicsMaterial_njqwk")
 lock_rotation = true
 script = ExtResource("1_ekfxp")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1319309832]
-texture = ExtResource("1_b3d6q")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1587212634]
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_xrivr")
+frame_progress = 0.8920846
 
 [node name="CollisionScrew" type="CollisionShape2D" parent="." unique_id=1572140852]
-position = Vector2(0, 0.5)
+position = Vector2(0.5, 5.5)
 shape = SubResource("RectangleShape2D_13qdw")
 
 [node name="PickUpArea" type="Area2D" parent="." unique_id=1640228400]
