@@ -21,7 +21,6 @@ var water_size: Vector2 = Vector2.ZERO
 
 var segment_data: PackedFloat32Array = PackedFloat32Array()
 var segment_velocities: PackedFloat32Array = PackedFloat32Array()
-var water_area: Area2D
 var source_collision_shape: CollisionShape2D
 
 func _ready() -> void:
@@ -38,8 +37,9 @@ func _ready() -> void:
 		return
 
 	water_size = rectangle_shape.size
+
 	_initialize_surface()
-	_create_water_area()
+	_configure_surface_area()
 	queue_redraw()
 
 func _initialize_surface() -> void:
@@ -47,19 +47,28 @@ func _initialize_surface() -> void:
 	segment_data.resize(count)
 	segment_velocities.resize(count)
 
-func _create_water_area() -> void:
-	water_area = Area2D.new()
-	water_area.name = "WaterArea"
-	water_area.collision_layer = 0
-	water_area.collision_mask = 0xFFFFFFFF
-	add_child(water_area)
-	water_area.body_entered.connect(_on_body_entered)
 
-	var collision := CollisionShape2D.new()
-	var shape := RectangleShape2D.new()
-	shape.size = Vector2(absf(water_size.x), absf(water_size.y))
-	collision.shape = shape
-	water_area.add_child(collision)
+func _configure_surface_area() -> void:
+	var collision_surface := get_node_or_null("SurfaceArea/CollisionSurface") as CollisionShape2D
+	if collision_surface == null:
+		push_error("WaterNode requires SurfaceArea/CollisionSurface.")
+		return
+
+	var surface_shape := collision_surface.shape as RectangleShape2D
+	if surface_shape == null:
+		push_error("CollisionSurface must use a RectangleShape2D.")
+		return
+
+	var px := maxf(pixel_size, 1.0)
+	var surface_thickness := px * float(surface_pixel_rows)
+	var height := absf(water_size.y)
+	var surface_top_y := snappedf(
+		-height * 0.5 + clampf(surface_pos_y, 0.0, 1.0) * height,
+		px
+	)
+
+	surface_shape.size = Vector2(absf(water_size.x), surface_thickness)
+	collision_surface.position = Vector2(0.0, surface_top_y + surface_thickness * 0.5)
 
 func _physics_process(delta: float) -> void:
 	if segment_data.size() < 2:
@@ -144,7 +153,7 @@ func _draw() -> void:
 			var body_rect := Rect2(col_x, body_top_y, col_width, body_height)
 			draw_rect(body_rect, water_fill_color, true)
 
-func _on_body_entered(body: Node2D) -> void:
+func apply_waves(body: Node2D) -> void:
 	var local_x := to_local(body.global_position).x
 	var width := maxf(absf(water_size.x), 1.0)
 	var segment_index := clampi(
@@ -167,3 +176,8 @@ func _on_body_entered(body: Node2D) -> void:
 	impact_size = minf(impact_size, minf(absf(water_size.y) * 0.08, 24.0))
 	if impact_size > 0.0:
 		segment_velocities[segment_index] += impact_direction * impact_size * 60.0
+
+
+func _on_surface_area_body_entered(body: Node2D) -> void:
+	print('entrou')
+	apply_waves(body)
