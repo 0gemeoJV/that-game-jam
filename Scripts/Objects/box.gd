@@ -31,6 +31,11 @@ var is_broken: bool = false
 #recebe o corpo do inimigo
 var enemy_body: Node2D = null
 
+
+const screw_scene = preload("res://Scenes/Items/screw.tscn")
+@export var min_screws: int = 2
+@export var max_screws: int = 5
+
 func _ready() -> void:
 	highest_y_position = global_position.y
 	was_on_floor = is_on_floor()
@@ -99,7 +104,7 @@ func break_sprite() -> void:
 		piece_instance.apply_impulse(Vector2(launch_x, launch_y))
 
 		get_parent().call_deferred("add_child", piece_instance)
-
+	drop_screw()
 	call_deferred("queue_free")
 
 #função para checar se o inimigo deu dano
@@ -109,3 +114,12 @@ func damage_enemy_check():
 			if body.damage():
 				break_sprite()
 				return
+
+func drop_screw():
+	if screw_scene:
+		var count:= randi_range(min_screws, max_screws)
+		for i in count:
+			var screw_instance = screw_scene.instantiate() as RigidBody2D
+			call_deferred("add_sibling", screw_instance)
+			screw_instance.global_position = global_position + Vector2(randf_range(-6.0, 6.0), 4.0)
+			
