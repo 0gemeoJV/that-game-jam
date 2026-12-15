@@ -140,6 +140,7 @@ position = Vector2(4998, -230)
 metadata/_edit_group_ = true
 
 [node name="CharacterBody2D" parent="." unique_id=1111961102 instance=ExtResource("1_nj2kq")]
+z_index = 1
 position = Vector2(633, 712)
 metadata/_edit_group_ = true
 
