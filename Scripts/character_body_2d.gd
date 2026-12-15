@@ -62,6 +62,8 @@ signal player_damage(player_life:int)
 signal _recharging
 signal life_charging(player_life: int)
 
+#variável para verificar se a area detectou alguma caixa
+var detected_box: bool = false
 
 func _ready():
 	marker_position_x = marker.position.x
@@ -293,7 +295,9 @@ func _on_hurtbox_body_entered(body: Node2D) -> void:
 			# Aplica o knockback para o lado oposto ao inimigo (multiplicando a força pela direção)
 			take_damage(Vector2(2000 * direction_x, -200))
 			#print('Tomei dano')
-	pass # Replace with function body.
+	if body.is_in_group("Push_boxes"):
+		print('boxes')
+		detected_box = true
 
 func _set_enemy_intangibility(intangible: bool) -> void:
 	# Mantém a layer do player ativa para que as áreas de visão continuem detectando-o.
@@ -414,7 +418,8 @@ func push_box():
 	for objects in get_slide_collision_count():
 		var collision = get_slide_collision(objects)
 		if collision.get_collider() is Boxes:
-			state_machine.travel("pushing")
+			if detected_box:
+				state_machine.travel("pushing")
 			collision.get_collider().handle_push(-collision.get_normal())
 
 func prepare_for_ending() -> bool:
@@ -458,3 +463,10 @@ func synchronize_direction(dir: float) -> void:
 
 	if marker:
 		marker.position.x = absf(marker_position_x) * sign_mult
+
+
+func _on_hurtbox_body_exited(body: Node2D) -> void:
+	if body.is_in_group("Push_boxes"):
+		print('saiu')
+		detected_box = false
+	pass # Replace with function body.
