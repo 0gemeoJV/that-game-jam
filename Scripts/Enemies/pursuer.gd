@@ -155,6 +155,7 @@ func damage_enemy_check():
 		if body.is_in_group("enemies") and body.has_method("damage"):
 			if body.damage():
 				is_exploding = true
+				$CollisionShape2D.disabled = true
 				state_machine.travel("explosion")
 				return
 
