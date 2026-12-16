@@ -178,14 +178,14 @@ func _update_jump(delta: float) -> void:
 	elif not on_floor:
 		velocity.y += _calculate_jump_gravity(BOUNCE_HEIGHT, BOUNCE_PEAK_TIME, BOUNCE_FALL_TIME) * delta
 
-	if Input.is_action_just_pressed("ui_accept") and on_floor:
+	if Input.is_action_just_pressed("jump") and on_floor:
 		bounce_profile_active = false
 		jump_profile_active = true
 		velocity.y = _calculate_jump_velocity(JUMP_HEIGHT, JUMP_PEAK_TIME) * jump_launch_multiplier
 		play_sound(audioJump)
 
 	# Soltar o botão durante a subida reduz a altura do pulo.
-	if jump_profile_active and Input.is_action_just_released("ui_accept") and velocity.y < 0:
+	if jump_profile_active and Input.is_action_just_released("jump") and velocity.y < 0:
 		velocity.y *= 0.5
 	
 func _physics_process(delta: float) -> void:
@@ -203,7 +203,7 @@ func _physics_process(delta: float) -> void:
 	_update_jump(delta)
 	
 	# 3. Movimentação horizontal
-	var input_axis := Input.get_axis("ui_left", "ui_right")
+	var input_axis := Input.get_axis("left", "right")
 	if input_axis != 0:
 		direction = int(sign(input_axis))
 		velocity.x = input_axis * SPEED
@@ -410,7 +410,7 @@ func _on_life_item_life_charge() -> void:
 
 #função para aplicar o empurrão 
 func push_box():
-	var input_axis := Input.get_axis("ui_left", "ui_right")
+	var input_axis := Input.get_axis("left", "right")
 	# Se o player não estiver pressionando para andar, ele não empurra a caixa
 	if input_axis == 0:
 		return
