@@ -11,6 +11,8 @@ extends CanvasLayer
 @onready var controls_back_button: Button = $Screen/CenterContainer/Content/ControlsPage/ControlsBackButton
 @onready var audioClick: AudioStreamPlayer2D = $Audio/AudioClick
 @onready var audioStart: AudioStreamPlayer2D = $Audio/AudioStart
+@onready var animationCredits: AnimatedSprite2D = $Screen/CenterContainer/Content/MainMenu/CreditsButton/AnimatedSprite2D
+
 
 var is_starting := false
 
@@ -27,6 +29,7 @@ func _ready() -> void:
 	credits_back_button.pressed.connect(_show_main_menu)
 	controls_back_button.pressed.connect(_show_main_menu)
 	start_button.grab_focus.call_deferred()
+	
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -61,6 +64,7 @@ func _on_start_pressed() -> void:
 
 
 func _show_credits() -> void:
+	
 	_show_page(credits_page, credits_back_button)
 	play_sound(audioClick)
 
