@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://y65x3f3a3yvj" path="res://Scripts/bullets.gd" id="1_uo5t8"]
 [ext_resource type="Texture2D" uid="uid://c045h6j63ou3h" path="res://Sprites/Prefabs/ball25x25.png" id="2_uo5t8"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_e6isl"]
+friction = 0.7
+bounce = 0.4
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_n4f4f"]
 atlas = ExtResource("2_uo5t8")
 region = Rect2(0, 0, 25, 25)
@@ -191,7 +195,7 @@ animations = [{
 radius = 4428318.5
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nner1"]
-radius = 48.023434
+radius = 48.127434
 
 [sub_resource type="Animation" id="Animation_uo5t8"]
 length = 0.001
@@ -511,7 +515,8 @@ radius = 49.0408
 
 [node name="bullets" type="RigidBody2D" unique_id=758352721 groups=["Ball"]]
 collision_layer = 16
-collision_mask = 267
+collision_mask = 265
+physics_material_override = SubResource("PhysicsMaterial_e6isl")
 contact_monitor = true
 max_contacts_reported = 1
 script = ExtResource("1_uo5t8")
