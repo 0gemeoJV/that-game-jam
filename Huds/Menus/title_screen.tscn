@@ -8,43 +8,14 @@
 [ext_resource type="AudioStream" uid="uid://cvkiobr4t5nyl" path="res://Scripts/mixkit-unlock-game-notification-253.wav" id="4_ium5t"]
 [ext_resource type="Texture2D" uid="uid://bferqi7cjj3xw" path="res://Sprites/Title_Screen/Start/start_hover.png" id="4_k4dxv"]
 [ext_resource type="Texture2D" uid="uid://bkm0b3tc0gafb" path="res://Sprites/Title_Screen/Start/start_selected.png" id="4_rgjjg"]
-[ext_resource type="Texture2D" uid="uid://bb6f1owfq665f" path="res://Sprites/Title_Screen/options.png" id="6_j82vt"]
+[ext_resource type="Texture2D" uid="uid://cbfj6j613r1xf" path="res://Sprites/Title_Screen/Credits/credits_normal.png" id="6_rc2nd"]
+[ext_resource type="Texture2D" uid="uid://b1sguefyika44" path="res://Sprites/Title_Screen/Credits/credits_selected.png" id="7_f0ct3"]
+[ext_resource type="Texture2D" uid="uid://bb66pabmx01y8" path="res://Sprites/Title_Screen/Credits/credits_hover.png" id="8_8ssrr"]
+[ext_resource type="Texture2D" uid="uid://ck7pteeu4b0qn" path="res://Sprites/Title_Screen/Options/options_normal.png" id="9_8ssrr"]
+[ext_resource type="Texture2D" uid="uid://clsebhosnafnr" path="res://Sprites/Title_Screen/Options/options_selected.png" id="10_el3da"]
+[ext_resource type="Texture2D" uid="uid://dedy5iuoema22" path="res://Sprites/Title_Screen/Options/options_hover.png" id="11_vqdk1"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_transparent"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_njdkr"]
-atlas = ExtResource("6_j82vt")
-region = Rect2(0, 0, 90, 15)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8ssrr"]
-atlas = ExtResource("6_j82vt")
-region = Rect2(0, 0, 90, 15)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_el3da"]
-atlas = ExtResource("6_j82vt")
-region = Rect2(90, 0, 90, 15)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_b1lj4"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_njdkr")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 0.5,
-"texture": SubResource("AtlasTexture_8ssrr")
-}, {
-"duration": 0.5,
-"texture": SubResource("AtlasTexture_el3da")
-}],
-"loop": 1,
-"name": &"selected",
-"speed": 5.0
-}]
 
 [node name="TitleScreen" type="CanvasLayer" unique_id=255065866]
 process_mode = 3
@@ -115,34 +86,33 @@ focus_neighbor_bottom = NodePath("../CreditsButton")
 texture_normal = ExtResource("3_j82vt")
 texture_pressed = ExtResource("4_rgjjg")
 texture_hover = ExtResource("4_k4dxv")
+texture_focused = ExtResource("4_k4dxv")
 
 [node name="CreditsButton" type="TextureButton" parent="Screen/CenterContainer/Content/MainMenu" unique_id=1794552448]
 custom_minimum_size = Vector2(320, 52)
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(318, 52)
+offset_transform_scale = Vector2(3, 3)
 focus_neighbor_top = NodePath("../StartButton")
 focus_neighbor_bottom = NodePath("../ControlsButton")
+texture_normal = ExtResource("6_rc2nd")
+texture_pressed = ExtResource("7_f0ct3")
+texture_hover = ExtResource("8_8ssrr")
+texture_focused = ExtResource("8_8ssrr")
 
-[node name="ControlsButton" type="Button" parent="Screen/CenterContainer/Content/MainMenu" unique_id=1380120733]
+[node name="ControlsButton" type="TextureButton" parent="Screen/CenterContainer/Content/MainMenu" unique_id=805152520]
 custom_minimum_size = Vector2(320, 52)
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(320, 52)
+offset_transform_scale = Vector2(3, 3)
 focus_neighbor_top = NodePath("../CreditsButton")
 focus_neighbor_bottom = NodePath("../StartButton")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_focus_color = Color(1, 0.843137, 0.376471, 1)
-theme_override_colors/font_hover_color = Color(1, 0.843137, 0.376471, 1)
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = SubResource("StyleBoxEmpty_transparent")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_transparent")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_transparent")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_transparent")
-flat = true
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Screen/CenterContainer/Content/MainMenu/ControlsButton" unique_id=594283181]
-position = Vector2(180, 26)
-scale = Vector2(3, 3)
-sprite_frames = SubResource("SpriteFrames_b1lj4")
-animation = &"selected"
+texture_normal = ExtResource("9_8ssrr")
+texture_pressed = ExtResource("10_el3da")
+texture_hover = ExtResource("11_vqdk1")
+texture_focused = ExtResource("11_vqdk1")
 
 [node name="CreditsPage" type="VBoxContainer" parent="Screen/CenterContainer/Content" unique_id=1189244959]
 visible = false

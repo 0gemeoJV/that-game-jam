@@ -6,12 +6,12 @@ extends CanvasLayer
 @onready var controls_page: VBoxContainer = $Screen/CenterContainer/Content/ControlsPage
 @onready var start_button: TextureButton = $Screen/CenterContainer/Content/MainMenu/StartButton
 @onready var credits_button: TextureButton = $Screen/CenterContainer/Content/MainMenu/CreditsButton
-@onready var controls_button: Button = $Screen/CenterContainer/Content/MainMenu/ControlsButton
+@onready var controls_button: TextureButton = $Screen/CenterContainer/Content/MainMenu/ControlsButton
 @onready var credits_back_button: Button = $Screen/CenterContainer/Content/CreditsPage/CreditsBackButton
 @onready var controls_back_button: Button = $Screen/CenterContainer/Content/ControlsPage/ControlsBackButton
 @onready var audioClick: AudioStreamPlayer2D = $Audio/AudioClick
 @onready var audioStart: AudioStreamPlayer2D = $Audio/AudioStart
-@onready var animationCredits: AnimatedSprite2D = $Screen/CenterContainer/Content/MainMenu/CreditsButton/AnimatedSprite2D
+
 
 
 var is_starting := false
