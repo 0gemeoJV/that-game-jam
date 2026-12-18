@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const SPEED = 450.0
+const SPEED = 500.0
 @export_range(0.01, 5.0, 0.01) var JUMP_PEAK_TIME: float = 0.5
 @export_range(0.01, 5.0, 0.01) var JUMP_FALL_TIME: float = 0.4
 @export_range(1.0, 2000.0, 1.0) var JUMP_HEIGHT: float = 250.0
