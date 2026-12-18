@@ -1028,7 +1028,7 @@ script = ExtResource("1_cvnsp")
 JUMP_PEAK_TIME = 0.45
 JUMP_FALL_TIME = 0.45
 JUMP_HEIGHT = 300.0
-BOUNCE_PEAK_TIME = 0.7
+BOUNCE_PEAK_TIME = 0.8
 BOUNCE_HEIGHT = 600.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=519868413]
